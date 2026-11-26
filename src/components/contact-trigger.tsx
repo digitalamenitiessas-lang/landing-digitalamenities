@@ -10,19 +10,20 @@ type ContactTriggerProps = {
   children: ReactNode;
 };
 
+/** Abre el modal de contacto (ContactModal escucha este evento). */
+export function openContactModal(variant: Variant = "amenity") {
+  window.dispatchEvent(
+    new CustomEvent("open-contact-modal", { detail: { variant } })
+  );
+}
+
 export function ContactTrigger({
   className,
   variant = "amenity",
   children,
 }: ContactTriggerProps) {
-  function open() {
-    window.dispatchEvent(
-      new CustomEvent("open-contact-modal", { detail: { variant } })
-    );
-  }
-
   return (
-    <button type="button" className={className} onClick={open}>
+    <button type="button" className={className} onClick={() => openContactModal(variant)}>
       {children}
     </button>
   );

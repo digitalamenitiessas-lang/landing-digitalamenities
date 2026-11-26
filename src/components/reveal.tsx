@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode
+} from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -62,7 +69,9 @@ export function Reveal({ children, className = "", delay = 0, as }: RevealProps)
     <Tag
       ref={ref}
       className={["reveal", state === "hidden" ? "is-hidden" : "", className].filter(Boolean).join(" ")}
-      style={state === "hidden" ? { transitionDelay: `${delay}ms` } : undefined}
+      // La demora va como variable en todos los estados: así se aplica también
+      // al pasar de "hidden" a "visible" (antes se perdía con el estilo inline).
+      style={{ "--reveal-delay": `${delay ?? 0}ms` } as CSSProperties}
     >
       {children}
     </Tag>

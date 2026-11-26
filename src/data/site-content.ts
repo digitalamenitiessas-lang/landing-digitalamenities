@@ -1,6 +1,8 @@
 export type NavItem = {
   label: string;
   href: string;
+  /** Solo aparece en el menú mobile (en desktop lo reemplaza el botón de contacto). */
+  mobileOnly?: boolean;
 };
 
 export type OptionalLink = {
@@ -27,33 +29,38 @@ export type Capability = {
   description: string;
 };
 
-export type CaseStudy = {
-  name: string;
-  logo: string;
-  alt: string;
-  category: string;
-  result: string;
+export type ProcessStep = {
+  title: string;
+  description: string;
 };
 
-export type SocialLink = OptionalLink & {
-  handle: string;
+export type CaseStudy = {
+  name: string;
+  category: string;
+  result: string;
+  /** Si falta, se muestra el wordmark de texto indicado en `wordmark`. */
+  logo?: string;
+  /** Ajuste óptico del logo dentro de su caja (por defecto 1). */
+  logoScale?: number;
+  /** Estilo del wordmark de texto cuando no hay archivo de logo. */
+  wordmark?: "casafe" | "oakland" | "eltata";
+  /** Publicación del caso en el Instagram del estudio. */
+  link?: string;
+  featured?: { stat: string; statLabel: string; body: string };
 };
 
 export const siteUrl = "https://digitalamenities.com.ar";
 
 export const instagramUrl = "https://www.instagram.com/digital.amenities/";
 
-export const navItems: NavItem[] = [
-  { label: "Productos", href: "#productos" },
-  { label: "Amenity digital", href: "#amenity-digital" },
-  { label: "Casos", href: "#casos" },
-  { label: "Contacto", href: "#contacto" }
-];
+const instagramPost = (id: string) => `https://www.instagram.com/digital.amenities/p/${id}/`;
 
-export const heroMetrics: { value: string; label: string }[] = [
-  { value: "7", label: "negocios con sistema propio" },
-  { value: "2", label: "plataformas propias" },
-  { value: "24/7", label: "atención que no se frena" }
+export const navItems: NavItem[] = [
+  { label: "Qué hacemos", href: "#amenity-digital" },
+  { label: "Casos", href: "#casos" },
+  { label: "Cómo trabajamos", href: "#como-trabajamos" },
+  { label: "Productos", href: "#productos" },
+  { label: "Contacto", href: "#contacto", mobileOnly: true }
 ];
 
 export const featuredProducts: Product[] = [
@@ -98,6 +105,26 @@ export const amenityPoints: ValuePoint[] = [
   }
 ];
 
+// Texto provisorio: falta que lo confirme el dueño.
+export const processSteps: ProcessStep[] = [
+  {
+    title: "Charlamos",
+    description: "Nos contás cómo funciona tu negocio hoy y qué te está frenando."
+  },
+  {
+    title: "Relevamos y proponemos",
+    description: "Bajamos todo a requerimientos claros y te pasamos una propuesta por escrito."
+  },
+  {
+    title: "Construimos por etapas",
+    description: "Te mostramos avances y lo probás con tu equipo antes de salir."
+  },
+  {
+    title: "Lanzamos y acompañamos",
+    description: "Lo ponemos en marcha, capacitamos al equipo y seguimos con soporte y mejoras."
+  }
+];
+
 export const capabilities: Capability[] = [
   {
     title: "A medida",
@@ -119,72 +146,96 @@ export const capabilities: Capability[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    name: "Miska Muska",
-    logo: "/assets/clients/miskamuska-logo.png",
-    alt: "Logo de Miska Muska",
-    category: "Pastelería",
-    result: "Sistema de pedidos con un bot de IA que atiende por WhatsApp las 24 horas."
+    // Sin archivo de logo todavía: cuando el dueño lo pase, poner
+    // logo: "/assets/clients/casa-fe-logo.svg" y sacar `wordmark`.
+    name: "Casa Fe",
+    category: "Pilates",
+    result: "Turnos, cupos, listas de espera y cobros funcionando desde el día de apertura.",
+    wordmark: "casafe",
+    link: instagramPost("DfVa1JnmfIi"),
+    featured: {
+      stat: "24 días",
+      statLabel: "de 178 requerimientos a un sistema funcionando el día de la apertura.",
+      body: "Plataforma de gestión para el equipo y portal para que las alumnas reserven: cupos, planes mensuales, cancelaciones, listas de espera, cobros y pago a profesoras."
+    }
   },
   {
     name: "Hotel Mediterráneo",
-    logo: "/assets/clients/hotel-mediterraneo-logo.png",
-    alt: "Logo del Hotel Mediterráneo de Tucumán",
     category: "Hotelería",
-    result: "Gestión interna con IA: habitaciones, huéspedes y el día a día del equipo en un panel."
+    result: "Reservas, habitaciones, limpieza y cierres de caja conectados, con un asistente de IA.",
+    logo: "/assets/clients/hotel-mediterraneo-logo.png",
+    logoScale: 0.95,
+    link: instagramPost("DezLkKBICtD")
   },
   {
     name: "Malala",
-    logo: "/assets/clients/malala-logo.jpg",
-    alt: "Logo de Malala",
     category: "Belleza",
-    result: "Turnos, stock, empleados y WhatsApp en un solo sistema."
-  },
-  {
-    name: "Bonivibe",
-    logo: "/assets/clients/bonivibe-logo.png",
-    alt: "Logo de Bonivibe",
-    category: "Indumentaria",
-    result: "Tienda online sincronizada con el stock del sistema central."
+    result: "Turnos online, caja, stock y comisiones de dos sucursales en un solo sistema.",
+    logo: "/assets/clients/malala-logo.jpg",
+    logoScale: 1.1,
+    link: instagramPost("Deu-fBQmcwa")
   },
   {
     name: "La Vieja Escuela",
-    logo: "/assets/clients/la-vieja-escuela.jpg",
-    alt: "Logo de La Vieja Escuela",
     category: "Bar café",
-    result: "IA para cargar datos y sacarse de encima las tareas repetitivas."
+    result: "Compras, stock y producción de dos sucursales, sincronizados con Fudo.",
+    logo: "/assets/clients/la-vieja-escuela.jpg",
+    logoScale: 1.1,
+    link: instagramPost("DgK0rNjlXR0")
+  },
+  {
+    // Categoría y resultado redactados por nosotros: el dueño puede ajustarlos.
+    name: "Oakland Institute",
+    category: "Educación",
+    result: "Inscripciones, cobros, asistencia y un portal para dirección, docentes y familias.",
+    wordmark: "oakland"
+  },
+  {
+    // Resultado provisorio: falta que lo confirme el dueño.
+    name: "El Tata",
+    category: "Comida casera",
+    result: "Pedidos y envíos del día en un solo sistema, sin papelitos ni mensajes perdidos.",
+    wordmark: "eltata"
+  },
+  {
+    name: "Miska Muska",
+    category: "Pastelería",
+    result: "Sistema de pedidos con un bot de IA que atiende por WhatsApp las 24 horas.",
+    // Versión monocroma (letras sin el disco rosa) para que tenga contraste en gris.
+    logo: "/assets/clients/miskamuska-logo-mono.png",
+    logoScale: 0.85
+  },
+  {
+    name: "Bonivibe",
+    category: "Indumentaria",
+    result: "Tienda, stock, pedidos y promociones en un solo sistema.",
+    logo: "/assets/clients/bonivibe-logo.png",
+    logoScale: 0.75,
+    link: instagramPost("DeFMWd1lFCz")
   },
   {
     name: "Sisso",
-    logo: "/assets/clients/sisso-logo.png",
-    alt: "Logo de Sisso",
     category: "SaaS de turnos",
-    result: "Plataforma de turnos para peluquerías, pensada para varios locales."
+    result: "Plataforma de turnos para peluquerías, pensada para varios locales.",
+    logo: "/assets/clients/sisso-logo.png"
   },
   {
     name: "Marco Rossi",
-    logo: "/assets/clients/marco-rossi-logo.png",
-    alt: "Logo del estudio jurídico Marco Rossi",
     category: "Legal",
-    result: "Presencia web institucional, sobria y clara."
+    result: "Presencia web institucional, sobria y clara.",
+    logo: "/assets/clients/marco-rossi-logo.png",
+    logoScale: 0.85
   }
 ];
 
-export const socialLinks: SocialLink[] = [
-  {
-    label: "Instagram",
-    handle: "@digital.amenities",
-    href: instagramUrl
-  },
-  {
-    label: "Citify",
-    handle: "citify.com.ar",
-    href: "https://citify.com.ar"
-  },
-  {
-    label: "Countrify",
-    handle: "countrify.com.ar",
-    href: "https://countrify.com.ar"
-  }
+const NBSP = String.fromCharCode(160);
+
+// Va después de caseStudies para que el conteo nunca quede desactualizado.
+export const heroMetrics: { value: string; label: string }[] = [
+  { value: String(caseStudies.length), label: "negocios con sistema propio" },
+  { value: "2", label: "plataformas propias" },
+  // NBSP: "Casa Fe" nunca se corta en dos líneas.
+  { value: "24 días", label: `de 178 requerimientos a un sistema funcionando, en Casa${NBSP}Fe` }
 ];
 
 export const ctaLinks: {

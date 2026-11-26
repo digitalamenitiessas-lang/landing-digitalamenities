@@ -8,12 +8,12 @@ import "./globals.css";
 
 const karla = localFont({
   src: [
+    // Sin pyftsubset disponible: servimos los TTF de los 5 pesos que usa el sitio.
     { path: "./fonts/Karla-Light.ttf", weight: "300", style: "normal" },
+    { path: "./fonts/Karla-LightItalic.ttf", weight: "300", style: "italic" },
     { path: "./fonts/Karla-Regular.ttf", weight: "400", style: "normal" },
     { path: "./fonts/Karla-Medium.ttf", weight: "500", style: "normal" },
-    { path: "./fonts/Karla-SemiBold.ttf", weight: "600", style: "normal" },
-    { path: "./fonts/Karla-Bold.ttf", weight: "700", style: "normal" },
-    { path: "./fonts/Karla-ExtraBold.ttf", weight: "800", style: "normal" }
+    { path: "./fonts/Karla-Bold.ttf", weight: "700", style: "normal" }
   ],
   variable: "--font-karla",
   display: "swap"

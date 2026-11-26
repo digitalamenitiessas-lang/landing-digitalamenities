@@ -13,6 +13,8 @@ export type BrandAssets = {
   wordmarkLight: BrandVariant;
   sealDark: BrandVariant;
   sealLight: BrandVariant;
+  sealSilver: BrandVariant;
+  footerOnDark: BrandVariant;
 };
 
 export const brandAssets: BrandAssets = {
@@ -51,5 +53,15 @@ export const brandAssets: BrandAssets = {
   sealLight: {
     src: "/assets/brand/seal-light.svg",
     alt: "Sello claro de Digital Amenities"
+  },
+  // Plateado: solo sobre negro (Contacto). Es decorativo, por eso alt vacío.
+  sealSilver: {
+    src: "/assets/brand/seal-silver.svg",
+    alt: ""
+  },
+  // Isologo con marca plateada y texto blanco: solo sobre negro (footer).
+  footerOnDark: {
+    src: "/assets/brand/digital-amenities-isologo.svg",
+    alt: "Digital Amenities"
   }
 };

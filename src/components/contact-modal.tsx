@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { Icon } from "@/components/icon";
+import { OptionalLink } from "@/components/optional-link";
+import { instagramUrl } from "@/data/site-content";
+
 type Variant = "amenity" | "charla";
 
 type FormData = {
@@ -61,7 +65,10 @@ export function ContactModal() {
 
   const close = useCallback(() => {
     setIsOpen(false);
-    lastFocused.current?.focus();
+    // preventScroll: el opener ya está a la vista (el scroll quedó bloqueado
+    // mientras el modal estaba abierto); si es el toggle del header sticky,
+    // enfocarlo sin esto hace que la página se desplace hacia arriba.
+    lastFocused.current?.focus({ preventScroll: true });
   }, []);
 
   useEffect(() => {
@@ -202,14 +209,30 @@ export function ContactModal() {
         aria-modal="true"
         aria-labelledby="modal-title"
       >
-        <button type="button" className="modal-close" onClick={close} aria-label="Cerrar">
-          ×
-        </button>
+        <span className="modal-handle" aria-hidden="true" />
+
+        <div className="modal-head">
+          {status === "success" ? (
+            <span />
+          ) : (
+            <div className="modal-head-text">
+              <p className="label">{isCharla ? "Agendá una reunión" : "Contanos tu proyecto"}</p>
+              <h2 id="modal-title">
+                {isCharla
+                  ? "Coordinemos una charla de 15 minutos."
+                  : "Empecemos a construir tu amenity digital."}
+              </h2>
+            </div>
+          )}
+          <button type="button" className="modal-close" onClick={close} aria-label="Cerrar">
+            <Icon name="close" size={20} />
+          </button>
+        </div>
 
         {status === "success" ? (
           <div className="modal-success">
             <span className="modal-success-icon" aria-hidden="true">
-              ✓
+              <Icon name="check" size={28} />
             </span>
             <h2 id="modal-title">¡Recibimos tu mensaje!</h2>
             <p>
@@ -221,19 +244,9 @@ export function ContactModal() {
           </div>
         ) : (
           <>
-            <div className="modal-header">
-              <span className="eyebrow">
-                {isCharla ? "Agendá una reunión" : "Contanos tu proyecto"}
-              </span>
-              <h2 id="modal-title">
-                {isCharla
-                  ? "Coordinemos una charla de 15 minutos."
-                  : "Empecemos a construir tu amenity digital."}
-              </h2>
-              {isCharla && (
-                <p className="modal-subtitle">Sin compromiso: solo para entender qué necesitás.</p>
-              )}
-            </div>
+            {isCharla && (
+              <p className="modal-subtitle">Sin compromiso: solo para entender qué necesitás.</p>
+            )}
 
             <form className="modal-form" onSubmit={handleSubmit} noValidate>
               <div className="form-row">
@@ -365,6 +378,11 @@ export function ContactModal() {
                     ? "Solicitar charla"
                     : "Enviar consulta"}
               </button>
+
+              <p className="modal-alt">
+                ¿Preferís Instagram? Escribinos a{" "}
+                <OptionalLink href={instagramUrl}>@digital.amenities</OptionalLink>
+              </p>
             </form>
           </>
         )}

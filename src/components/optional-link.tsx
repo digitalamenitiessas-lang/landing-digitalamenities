@@ -14,7 +14,7 @@ export function OptionalLink({ href, className, children }: OptionalLinkProps) {
         className={className}
         aria-disabled="true"
         data-placeholder="true"
-        title="Disponible proximamente"
+        title="Disponible próximamente"
       >
         {children}
       </span>
@@ -36,6 +36,7 @@ export function OptionalLink({ href, className, children }: OptionalLinkProps) {
     return (
       <a className={className} href={href} target="_blank" rel="noreferrer">
         {children}
+        <span className="sr-only"> (abre en una pestaña nueva)</span>
       </a>
     );
   }
