@@ -15,8 +15,24 @@ import {
   featuredProducts,
   heroMetrics,
   instagramUrl,
+  siteUrl,
   socialLinks
 } from "@/data/site-content";
+
+// Vive en la home y no en el layout: las pantallas de /club son de la marca
+// del cliente y no deben declararse como Digital Amenities.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Digital Amenities",
+  url: siteUrl,
+  logo: `${siteUrl}/assets/brand/digital-logo-dark.svg`,
+  description:
+    "Desarrollamos software a medida y productos propios para negocios que quieren diferenciarse.",
+  slogan: "El confort también es digital",
+  areaServed: "AR",
+  sameAs: [instagramUrl, "https://citify.com.ar", "https://countrify.com.ar"]
+};
 
 export default function Home() {
   return (
@@ -225,6 +241,12 @@ export default function Home() {
           </ul>
         </div>
       </footer>
+
+      <script
+        type="application/ld+json"
+        // Contenido estático propio, no viene de entrada de usuario.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
     </>
   );
 }

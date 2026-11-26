@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
-import { instagramUrl, siteUrl } from "@/data/site-content";
+import { siteUrl } from "@/data/site-content";
 
 import "./globals.css";
 
@@ -89,18 +89,6 @@ export const viewport: Viewport = {
   colorScheme: "light"
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Digital Amenities",
-  url: siteUrl,
-  logo: `${siteUrl}/assets/brand/digital-logo-dark.svg`,
-  description,
-  slogan: "El confort también es digital",
-  areaServed: "AR",
-  sameAs: [instagramUrl, "https://citify.com.ar", "https://countrify.com.ar"]
-};
-
 export default function RootLayout({
   children
 }: Readonly<{
@@ -110,11 +98,6 @@ export default function RootLayout({
     <html lang="es-AR">
       <body className={karla.variable}>
         {children}
-        <script
-          type="application/ld+json"
-          // Contenido estático propio, no viene de entrada de usuario.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
       </body>
     </html>
   );
