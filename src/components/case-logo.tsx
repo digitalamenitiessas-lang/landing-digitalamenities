@@ -38,17 +38,9 @@ export function CaseLogo({ caseStudy, sizes = "(max-width: 639px) 64px, 140px" }
     );
   }
 
-  if (wordmark === "eltata") {
-    return (
-      <span className="wm wm-eltata" aria-hidden="true">
-        El Tata
-      </span>
-    );
-  }
-
   return (
-    <span className="wm wm-casafe" aria-hidden="true">
-      {wordmark === "casafe" ? "Casa Fe" : name}
+    <span className="wm" aria-hidden="true">
+      {name}
     </span>
   );
 }

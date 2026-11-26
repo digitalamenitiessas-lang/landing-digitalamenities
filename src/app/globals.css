@@ -1112,12 +1112,6 @@ button {
   white-space: nowrap;
 }
 
-.wm-casafe {
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
 .wm-oakland {
   flex-direction: column;
   align-items: flex-start;
@@ -1136,11 +1130,6 @@ button {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-}
-
-.wm-eltata {
-  font-size: 1.25rem;
-  font-weight: 700;
 }
 
 .case-category {
@@ -1191,7 +1180,6 @@ button {
 /* En la caja de 64px el wordmark va a un tamaño real menor (nunca un scale,
    que lo dejaría por debajo de 13px a la vista). "Institute" no entra: el h3
    ya dice el nombre completo. */
-.case-cell .wm-eltata,
 .case-cell .wm-oakland b {
   font-size: 0.9375rem;
 }
@@ -1284,7 +1272,6 @@ button {
     background: var(--paper);
   }
 
-  .case-cell .wm-eltata,
   .case-cell .wm-oakland b {
     font-size: 1.25rem;
   }

@@ -43,7 +43,7 @@ export type CaseStudy = {
   /** Ajuste óptico del logo dentro de su caja (por defecto 1). */
   logoScale?: number;
   /** Estilo del wordmark de texto cuando no hay archivo de logo. */
-  wordmark?: "casafe" | "oakland" | "eltata";
+  wordmark?: "oakland";
   /** Publicación del caso en el Instagram del estudio. */
   link?: string;
   featured?: { stat: string; statLabel: string; body: string };
@@ -146,12 +146,12 @@ export const capabilities: Capability[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    // Sin archivo de logo todavía: cuando el dueño lo pase, poner
-    // logo: "/assets/clients/casa-fe-logo.svg" y sacar `wordmark`.
+    // Logo sacado de la foto de perfil de @casafe.pilates (150 px), pasado a
+    // tinta negra. Si el estudio pasa el archivo original, reemplazarlo.
     name: "Casa Fe",
     category: "Pilates",
     result: "Turnos, cupos, listas de espera y cobros funcionando desde el día de apertura.",
-    wordmark: "casafe",
+    logo: "/assets/clients/casa-fe-logo.png",
     link: instagramPost("DfVa1JnmfIi"),
     featured: {
       stat: "24 días",
@@ -191,11 +191,15 @@ export const caseStudies: CaseStudy[] = [
     wordmark: "oakland"
   },
   {
-    // Resultado provisorio: falta que lo confirme el dueño.
-    name: "El Tata",
-    category: "Comida casera",
-    result: "Pedidos y envíos del día en un solo sistema, sin papelitos ni mensajes perdidos.",
-    wordmark: "eltata"
+    // Resultado provisorio: falta que lo confirme el dueño. Logo sacado de la
+    // foto de perfil de @deltata.empanadas, pasado a tinta negra.
+    name: "Del Tata",
+    category: "Empanadas",
+    result: "Pedidos del carrito verde ordenados en un solo sistema, sin papelitos ni mensajes perdidos.",
+    logo: "/assets/clients/del-tata-logo.png",
+    // Es un sello redondo con mucho detalle: sin escala queda chico al lado
+    // de los logos horizontales.
+    logoScale: 1.3
   },
   {
     name: "Miska Muska",
