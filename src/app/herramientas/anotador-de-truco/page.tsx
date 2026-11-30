@@ -1,4 +1,5 @@
 import { AnotadorTruco } from "@/components/herramientas/anotador-truco";
+import { AyudasTruco } from "@/components/herramientas/ayudas-truco";
 import { metadataDeHerramienta, ToolPage } from "@/components/herramientas/tool-page";
 
 const SLUG = "anotador-de-truco";
@@ -14,7 +15,8 @@ export default function AnotadorDeTrucoPage() {
           Anotador de <strong>truco.</strong>
         </>
       }
-      lead="Para anotar la partida desde el celular, sin papel ni birome. A 15 o a 30, con malas y buenas."
+      extra={<AyudasTruco />}
+      lead="Para anotar la partida desde el celular, sin papel ni birome. A 15 o a 30, con malas y buenas, y con las ayudas a mano por si alguien no se acuerda cuánto vale un real envido."
       pasos={[
         "Elegí si la partida es a 15 o a 30 y, si querés, cambiale el nombre a cada equipo.",
         "Tocá +1 en el equipo que se lleva los puntos: un truco querido son 2 toques, un envido son 2, y así.",

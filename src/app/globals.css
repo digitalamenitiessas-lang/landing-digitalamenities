@@ -2126,15 +2126,8 @@ button {
   color: var(--ink-2);
 }
 
-.tool-card-num {
-  font-size: var(--fs-stat);
-  font-weight: 300;
-  line-height: 1;
-  color: var(--ink-3);
-}
-
 .tool-card-para {
-  margin-top: var(--s6);
+  margin-top: var(--s5);
   font-size: var(--fs-small);
   font-weight: 300;
   font-style: italic;
@@ -2912,6 +2905,277 @@ button.link-arrow:disabled {
 .tool-others .icon,
 .tool-card-cta .icon {
   transition: transform var(--dur-fast) var(--ease);
+}
+
+/* Ilustraciones de las herramientas */
+.tool-card-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 168px;
+  margin: calc(-1 * clamp(20px, 3vw, 32px)) calc(-1 * clamp(20px, 3vw, 32px)) 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.tool-card-art svg {
+  width: 128px;
+  height: 128px;
+  transition: transform var(--dur-mid) var(--ease);
+}
+
+/* En el celular el dibujo va chico arriba a la derecha, al lado de las migas
+   y el título; desde 640 crece y se centra a la altura del texto. */
+.tool-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: var(--s4);
+  align-items: start;
+}
+
+.tool-hero-art {
+  width: 64px;
+  height: 64px;
+  margin-top: -6px;
+  color: var(--ink);
+}
+
+/* Ayudas del truco */
+.truco-ayudas {
+  padding-bottom: var(--section-y);
+}
+
+.truco-ayudas h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-head);
+  letter-spacing: var(--tr-head);
+}
+
+.ayudas {
+  margin-top: var(--s6);
+  border-top: 1px solid var(--line-strong);
+}
+
+.ayudas details {
+  border-bottom: 1px solid var(--line);
+}
+
+.ayudas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 64px;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ayudas summary::-webkit-details-marker {
+  display: none;
+}
+
+.ayudas summary::after {
+  content: "+";
+  flex: none;
+  width: 32px;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+  text-align: center;
+  transition: transform var(--dur-mid) var(--ease);
+}
+
+.ayudas details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.ayuda-cuerpo {
+  padding-bottom: var(--s6);
+}
+
+.ayuda-cuerpo > p {
+  max-width: 60ch;
+}
+
+.ayuda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  max-width: 62ch;
+}
+
+.ayuda-lista li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.ayuda-lista li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 2px;
+  width: 8px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.ayuda-nota {
+  margin-top: var(--s4);
+  font-size: var(--fs-small);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--ink-3);
+}
+
+.ayuda-tabla {
+  width: 100%;
+  max-width: 760px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.ayuda-tabla th,
+.ayuda-tabla td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ayuda-tabla thead th {
+  font-size: var(--fs-small);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.ayuda-tabla tbody th {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ayuda-tabla td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Naipes chiquitos */
+.naipe {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 40px;
+  height: 56px;
+  padding: 5px 0 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.naipe b {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.naipe .palo {
+  width: 20px;
+  height: 20px;
+}
+
+.naipe-todos {
+  font-size: 9px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+.jerarquia {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s5);
+}
+
+.jerarquia li {
+  display: grid;
+  grid-template-columns: 2rem auto 1fr;
+  align-items: center;
+  gap: var(--s4);
+  padding-block: var(--s2);
+  border-top: 1px solid var(--line);
+}
+
+.jerarquia-pos {
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.jerarquia-naipes {
+  display: flex;
+  gap: 6px;
+  min-width: 86px;
+}
+
+.jerarquia-nombre {
+  color: var(--ink);
+}
+
+.jerarquia li:nth-child(-n + 4) .jerarquia-nombre {
+  font-weight: 500;
+}
+
+.ejemplos-envido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4) var(--s6);
+  margin-top: var(--s5);
+}
+
+.ejemplos-envido p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ejemplos-envido span:not(.naipe-todos) {
+  margin-left: var(--s2);
+}
+
+@media (min-width: 640px) {
+  .tool-hero-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s5);
+    align-items: center;
+  }
+
+  .tool-hero-art {
+    width: 160px;
+    height: 160px;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tool-hero-art {
+    width: 200px;
+    height: 200px;
+    margin-right: var(--s8);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tool-card:hover .tool-card-art svg {
+    transform: rotate(-4deg) scale(1.04);
+  }
+
+  .ayudas summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
 }
 
 /* ── Motion ───────────────────────────────────────────────── */

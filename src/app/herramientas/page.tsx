@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContactTrigger } from "@/components/contact-trigger";
+import { Ilustracion } from "@/components/herramientas/ilustracion";
 import { Icon } from "@/components/icon";
 import { herramientas } from "@/data/herramientas";
 
@@ -41,11 +42,11 @@ export default function HerramientasPage() {
       <section className="tool-body" aria-label="Herramientas">
         <div className="container">
           <ul className="tool-list">
-            {herramientas.map((h, i) => (
+            {herramientas.map((h) => (
               <li key={h.slug}>
                 <Link className="tool-card" href={`/herramientas/${h.slug}`}>
-                  <span className="label-num tool-card-num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="tool-card-art">
+                    <Ilustracion slug={h.slug} />
                   </span>
                   <span className="tool-card-para">{h.para}</span>
                   <h2>{h.nombre}</h2>

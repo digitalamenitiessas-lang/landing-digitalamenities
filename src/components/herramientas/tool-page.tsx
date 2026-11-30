@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ContactTrigger } from "@/components/contact-trigger";
+import { Ilustracion } from "@/components/herramientas/ilustracion";
 import { Icon } from "@/components/icon";
 import { herramientaPorSlug, herramientas, type Herramienta } from "@/data/herramientas";
 import { siteUrl } from "@/data/site-content";
@@ -41,6 +42,8 @@ type ToolPageProps = {
   children: ReactNode;
   /** Pasos de "Cómo se usa". */
   pasos: string[];
+  /** Contenido extra entre la herramienta y "Cómo se usa" (ej. ayudas del truco). */
+  extra?: ReactNode;
   /** Preguntas frecuentes: texto real para quien llega desde Google. */
   preguntas?: { pregunta: string; respuesta: string }[];
 };
@@ -49,7 +52,7 @@ type ToolPageProps = {
  * Esqueleto común de cada herramienta: migas, título, la herramienta, cómo se
  * usa, preguntas y el puente hacia Digital Amenities.
  */
-export function ToolPage({ slug, title, lead, children, pasos, preguntas = [] }: ToolPageProps) {
+export function ToolPage({ slug, title, lead, children, extra, pasos, preguntas = [] }: ToolPageProps) {
   const h = herramienta(slug);
   const otras = herramientas.filter((x) => x.slug !== slug);
 
@@ -70,7 +73,8 @@ export function ToolPage({ slug, title, lead, children, pasos, preguntas = [] }:
   return (
     <>
       <section className="tool-hero" aria-labelledby="tool-title">
-        <div className="container">
+        <div className="container tool-hero-grid">
+          <div>
           <nav className="crumbs" aria-label="Migas de pan">
             <Link href="/herramientas">Herramientas</Link>
             <span aria-hidden="true">/</span>
@@ -78,12 +82,16 @@ export function ToolPage({ slug, title, lead, children, pasos, preguntas = [] }:
           </nav>
           <h1 id="tool-title">{title}</h1>
           <p className="lead">{lead}</p>
+          </div>
+          <Ilustracion slug={h.slug} className="tool-hero-art" />
         </div>
       </section>
 
       <section className="tool-body" aria-label={h.nombre}>
         <div className="container">{children}</div>
       </section>
+
+      {extra}
 
       <section className="tool-info" aria-labelledby="como-se-usa">
         <div className="container tool-info-grid">
