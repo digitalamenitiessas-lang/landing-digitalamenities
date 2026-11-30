@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { ContactTrigger, openContactModal } from "@/components/contact-trigger";
@@ -13,11 +15,17 @@ import { instagramUrl, navItems } from "@/data/site-content";
 const MENU_ID = "menu-principal";
 const COMPACT_QUERY = "(max-width: 1023px)";
 
+// Solo los links a secciones de la home ("/#casos") se marcan por scroll; los
+// de páginas propias ("/herramientas") se marcan por la ruta.
+const sectionId = (href: string) => (href.startsWith("/#") ? href.slice(2) : null);
+
 const SECTION_IDS = navItems
   .filter((item) => !item.mobileOnly)
-  .map((item) => item.href.replace("#", ""));
+  .map((item) => sectionId(item.href))
+  .filter((id): id is string => id !== null);
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -95,9 +103,9 @@ export function SiteHeader() {
       className={scrolled ? "site-header is-scrolled" : "site-header"}
     >
       <div className="site-header-inner container">
-        <a
+        <Link
           className="brand-lockup"
-          href="#top"
+          href="/#top"
           aria-label="Digital Amenities, ir al inicio"
           onClick={() => setIsOpen(false)}
         >
@@ -108,7 +116,7 @@ export function SiteHeader() {
             height={334}
             priority
           />
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -133,8 +141,12 @@ export function SiteHeader() {
         >
           <ul className="site-nav-list">
             {navItems.map((item, index) => {
-              const id = item.href.replace("#", "");
-              const isActive = !item.mobileOnly && activeSection === id;
+              const id = sectionId(item.href);
+              const isActive =
+                !item.mobileOnly &&
+                (id !== null
+                  ? pathname === "/" && activeSection === id
+                  : pathname.startsWith(item.href));
 
               return (
                 <li
@@ -144,7 +156,7 @@ export function SiteHeader() {
                 >
                   <a
                     href={item.href}
-                    aria-current={isActive ? "location" : undefined}
+                    aria-current={isActive ? (id !== null ? "location" : "page") : undefined}
                     onClick={() => setIsOpen(false)}
                   >
                     <span className="label-num nav-num" aria-hidden="true">

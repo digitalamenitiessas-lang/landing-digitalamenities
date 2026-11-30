@@ -55,12 +55,15 @@ export const instagramUrl = "https://www.instagram.com/digital.amenities/";
 
 const instagramPost = (id: string) => `https://www.instagram.com/digital.amenities/p/${id}/`;
 
+// Con "/" adelante: funcionan igual desde la home (solo scrollea) y desde
+// cualquier página interna, como /herramientas.
 export const navItems: NavItem[] = [
-  { label: "Qué hacemos", href: "#amenity-digital" },
-  { label: "Casos", href: "#casos" },
-  { label: "Cómo trabajamos", href: "#como-trabajamos" },
-  { label: "Productos", href: "#productos" },
-  { label: "Contacto", href: "#contacto", mobileOnly: true }
+  { label: "Qué hacemos", href: "/#amenity-digital" },
+  { label: "Casos", href: "/#casos" },
+  { label: "Cómo trabajamos", href: "/#como-trabajamos" },
+  { label: "Productos", href: "/#productos" },
+  { label: "Herramientas", href: "/herramientas" },
+  { label: "Contacto", href: "/#contacto", mobileOnly: true }
 ];
 
 export const featuredProducts: Product[] = [

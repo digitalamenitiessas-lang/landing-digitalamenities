@@ -3,13 +3,13 @@ import Image from "next/image";
 import { CaseLogo } from "@/components/case-logo";
 import { ContactModal } from "@/components/contact-modal";
 import { ContactTrigger } from "@/components/contact-trigger";
-import { CurrentYear } from "@/components/current-year";
 import { HeroLottie } from "@/components/hero-lottie";
 import { Icon } from "@/components/icon";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { OptionalLink } from "@/components/optional-link";
 import { Reveal } from "@/components/reveal";
 import { SectionHead } from "@/components/section-head";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { brandAssets } from "@/data/brand-assets";
 import {
@@ -20,7 +20,6 @@ import {
   featuredProducts,
   heroMetrics,
   instagramUrl,
-  navItems,
   processSteps
 } from "@/data/site-content";
 
@@ -345,76 +344,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer on-dark">
-        <div className="container">
-          <div className="footer-top">
-            <div className="footer-brand">
-              <Image
-                src={brandAssets.footerOnDark.src}
-                alt={brandAssets.footerOnDark.alt}
-                width={2274}
-                height={333}
-              />
-              <p className="footer-tagline">
-                El confort también es <strong>digital.</strong>
-              </p>
-              <p className="footer-place">Tucumán, Argentina</p>
-            </div>
-
-            <nav className="footer-col" aria-label="Secciones">
-              <h2 className="footer-title">Secciones</h2>
-              <ul>
-                {navItems.map((item) => (
-                  <li key={item.href}>
-                    <a className="footer-link" href={item.href}>
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="footer-col">
-              <h2 className="footer-title">Contacto</h2>
-              <ul>
-                <li>
-                  <ContactTrigger className="footer-link" variant="amenity">
-                    Contanos tu proyecto
-                  </ContactTrigger>
-                </li>
-                <li>
-                  <OptionalLink className="footer-link" href={instagramUrl}>
-                    Instagram
-                  </OptionalLink>
-                </li>
-              </ul>
-            </div>
-
-            <div className="footer-col footer-col-products">
-              <h2 className="footer-title">Productos</h2>
-              <ul>
-                {featuredProducts.map((product) => (
-                  <li key={product.name}>
-                    <OptionalLink className="footer-link" href={product.cta.href}>
-                      {product.cta.href?.replace(/^https?:\/\//, "") ?? product.name}
-                    </OptionalLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="footer-bottom">
-            <span>
-              © <CurrentYear /> Digital Amenities
-            </span>
-            <span>Hecho en Tucumán</span>
-            <a className="footer-link" href="#top">
-              Volver arriba <span aria-hidden="true">↑</span>
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <MobileCtaBar />
     </>
