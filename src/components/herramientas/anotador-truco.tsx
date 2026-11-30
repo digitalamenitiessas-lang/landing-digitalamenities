@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { Icon } from "@/components/icon";
 import { linkCompartirWhatsApp, useGuardado } from "@/components/herramientas/use-guardado";
+import { medir } from "@/lib/medir";
 
 type Equipo = 0 | 1;
 type Meta = 15 | 30;
@@ -148,6 +149,8 @@ export function AnotadorTruco() {
     const nuevos: [number, number] = [...puntos] as [number, number];
     nuevos[equipo] = siguiente;
     aplicar({ ...partida, puntos: nuevos, historial: [...partida.historial, { equipo, delta }] }, "");
+    if (siguiente === meta) medir("truco_partida_terminada");
+    else if (!partida.historial.length) medir("truco_partida_empezada");
   };
 
   const deshacer = () => {

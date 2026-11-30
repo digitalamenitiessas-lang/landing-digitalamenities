@@ -5,6 +5,7 @@ import { useState } from "react";
 
 import { Icon } from "@/components/icon";
 import { useGuardado } from "@/components/herramientas/use-guardado";
+import { medir } from "@/lib/medir";
 
 type Datos = { pais: string; numero: string; mensaje: string; leyenda: string };
 
@@ -109,6 +110,7 @@ export function LinkWhatsApp() {
     try {
       await navigator.clipboard.writeText(link);
       setCopiado(true);
+      medir("wa_link_copiado");
       window.setTimeout(() => setCopiado(false), 2000);
     } catch {
       setCopiado(false);
@@ -135,6 +137,7 @@ export function LinkWhatsApp() {
     const blob = new Blob([svgParaDescargar()], { type: "image/svg+xml" });
     const url = URL.createObjectURL(blob);
     descargar("qr-whatsapp.svg", url);
+    medir("wa_qr_descargado");
     URL.revokeObjectURL(url);
   };
 
@@ -160,6 +163,7 @@ export function LinkWhatsApp() {
       ctx.fillText(pie, canvas.width / 2, lado * celda + altoPie / 2 - celda);
     }
     descargar("qr-whatsapp.png", canvas.toDataURL("image/png"));
+    medir("wa_qr_descargado");
   };
 
   return (
@@ -249,7 +253,13 @@ export function LinkWhatsApp() {
               <button type="button" className="button button-primary" onClick={copiar}>
                 {copiado ? "Link copiado" : "Copiar link"}
               </button>
-              <a className="button button-secondary" href={link} target="_blank" rel="noreferrer">
+              <a
+                className="button button-secondary"
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => medir("wa_link_probado")}
+              >
                 Probarlo
                 <Icon name="arrow-up-right" size={16} />
                 <span className="sr-only"> (abre en una pestaña nueva)</span>

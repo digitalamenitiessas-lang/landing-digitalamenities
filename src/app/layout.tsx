@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
+import { Medicion } from "@/components/medicion";
 import { instagramUrl, siteUrl } from "@/data/site-content";
 
 import "./globals.css";
@@ -110,6 +111,7 @@ export default function RootLayout({
     <html lang="es-AR">
       <body className={karla.variable}>
         {children}
+        <Medicion />
         <script
           type="application/ld+json"
           // Contenido estático propio, no viene de entrada de usuario.

@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { Icon } from "@/components/icon";
 import { linkCompartirWhatsApp, useGuardado } from "@/components/herramientas/use-guardado";
+import { medir } from "@/lib/medir";
 
 type Persona = { id: string; nombre: string; puso: string };
 type Estado = { personas: Persona[]; redondear: boolean };
@@ -132,6 +133,7 @@ export function DividirGastos() {
     try {
       await navigator.clipboard.writeText(resumen);
       setCopiado(true);
+      medir("gastos_copiado");
       window.setTimeout(() => setCopiado(false), 2000);
     } catch {
       setCopiado(false);
@@ -236,7 +238,13 @@ export function DividirGastos() {
             )}
 
             <div className="gastos-compartir">
-              <a className="button button-primary" href={linkCompartirWhatsApp(resumen)} target="_blank" rel="noreferrer">
+              <a
+                className="button button-primary"
+                href={linkCompartirWhatsApp(resumen)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => medir("gastos_compartido")}
+              >
                 Mandar al grupo de WhatsApp
                 <Icon name="arrow-up-right" size={16} />
                 <span className="sr-only"> (abre en una pestaña nueva)</span>

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
 import { OptionalLink } from "@/components/optional-link";
 import { instagramUrl } from "@/data/site-content";
+import { medir } from "@/lib/medir";
 
 type Variant = "amenity" | "charla";
 
@@ -80,6 +81,7 @@ export function ContactModal() {
       setErrors({});
       setStatus("idle");
       setIsOpen(true);
+      medir("contacto_abierto");
     };
 
     window.addEventListener("open-contact-modal", handler);
@@ -175,6 +177,7 @@ export function ContactModal() {
       }
 
       setStatus("success");
+      medir("contacto_enviado");
     } catch {
       setStatus("error");
     }
