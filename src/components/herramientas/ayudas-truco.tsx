@@ -78,18 +78,140 @@ const CANTOS: [string, string, string][] = [
   ["Flor (si se juega con flor)", "3", "—"]
 ];
 
-const SENAS: [string, string][] = [
-  ["Levantar las cejas", "Ancho de espada"],
-  ["Guiñar un ojo", "Ancho de basto"],
-  ["Torcer la boca hacia la derecha", "Siete de espada"],
-  ["Torcer la boca hacia la izquierda", "Siete de oro"],
-  ["Morderse el labio de abajo", "Un tres"],
-  ["Hacer trompita, como un beso", "Un dos"],
-  ["Abrir apenas la boca", "Un ancho falso"],
-  ["Inflar los cachetes", "Flor"],
-  ["Inclinar la cabeza", "Tengo buen envido"],
-  ["Cerrar los ojos", "No tengo nada"]
+type Gesto =
+  | "cejas"
+  | "guino"
+  | "boca-derecha"
+  | "boca-izquierda"
+  | "labio"
+  | "trompita"
+  | "boca-abierta"
+  | "cachetes"
+  | "cabeza"
+  | "ojos-cerrados";
+
+const SENAS: { gesto: Gesto; sena: string; significa: string; carta?: [number, Palo?] }[] = [
+  { gesto: "cejas", sena: "Levantar las cejas", significa: "Ancho de espada", carta: [1, "espada"] },
+  { gesto: "guino", sena: "Guiñar un ojo", significa: "Ancho de basto", carta: [1, "basto"] },
+  { gesto: "boca-derecha", sena: "Torcer la boca a la derecha", significa: "Siete de espada", carta: [7, "espada"] },
+  { gesto: "boca-izquierda", sena: "Torcer la boca a la izquierda", significa: "Siete de oro", carta: [7, "oro"] },
+  { gesto: "labio", sena: "Morderse el labio de abajo", significa: "Un tres", carta: [3] },
+  { gesto: "trompita", sena: "Hacer trompita, como un beso", significa: "Un dos", carta: [2] },
+  { gesto: "boca-abierta", sena: "Abrir apenas la boca", significa: "Un ancho falso" },
+  { gesto: "cachetes", sena: "Inflar los cachetes", significa: "Flor" },
+  { gesto: "cabeza", sena: "Inclinar la cabeza", significa: "Tengo buen envido" },
+  { gesto: "ojos-cerrados", sena: "Cerrar los ojos", significa: "No tengo nada" }
 ];
+
+/**
+ * Una cara de línea haciendo la seña. Está dibujada como en un espejo: la
+ * «derecha» del dibujo es la derecha de quien lo mira, así se copia tal cual.
+ * Lo que cambia respecto de la cara quieta va con trazo más grueso.
+ */
+function Cara({ gesto }: { gesto: Gesto }) {
+  const t = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  const fuerte = { ...t, strokeWidth: 3 };
+
+  const cejasQuietas = <path d="M19 24 Q24 22 29 24 M35 24 Q40 22 45 24" {...t} />;
+  const ojosAbiertos = (
+    <>
+      <circle cx="24" cy="31" r="2.3" fill="currentColor" />
+      <circle cx="40" cy="31" r="2.3" fill="currentColor" />
+    </>
+  );
+  const bocaQuieta = <path d="M27 45 H37" {...t} />;
+
+  let cabeza = <circle cx="32" cy="33" r="23" {...t} />;
+  let cejas = cejasQuietas;
+  let ojos = ojosAbiertos;
+  let boca = bocaQuieta;
+  let extra: React.ReactNode = null;
+  let giro: string | undefined;
+
+  switch (gesto) {
+    case "cejas":
+      cejas = <path d="M18 19 Q24 13 30 18 M34 18 Q40 13 46 19" {...fuerte} />;
+      ojos = (
+        <>
+          <circle cx="24" cy="30" r="3" {...t} />
+          <circle cx="40" cy="30" r="3" {...t} />
+          <circle cx="24" cy="30" r="1.2" fill="currentColor" />
+          <circle cx="40" cy="30" r="1.2" fill="currentColor" />
+        </>
+      );
+      break;
+    case "guino":
+      cejas = <path d="M19 23 Q24 21 29 23 M35 26 Q40 25 45 27" {...t} />;
+      ojos = (
+        <>
+          <circle cx="24" cy="31" r="2.3" fill="currentColor" />
+          <path d="M35 31 Q40 35 45 31" {...fuerte} />
+        </>
+      );
+      boca = <path d="M26 44 Q33 48 38 43" {...t} />;
+      break;
+    case "boca-derecha":
+      boca = <path d="M31 46 Q38 46 44 41" {...fuerte} />;
+      break;
+    case "boca-izquierda":
+      boca = <path d="M33 46 Q26 46 20 41" {...fuerte} />;
+      break;
+    case "labio":
+      boca = (
+        <>
+          {/* Los dos dientes de arriba apoyados sobre el labio de abajo */}
+          <path d="M26 46 Q32 49.5 38 46" {...fuerte} />
+          <path d="M25 43.5 Q32 42 39 43.5" {...t} />
+          <path d="M29 43 V48 H35 V43 Z" {...t} strokeWidth={1.5} fill="#fff" />
+          <path d="M32 43 V48" {...t} strokeWidth={1.3} />
+        </>
+      );
+      break;
+    case "trompita":
+      boca = (
+        <>
+          <path d="M28.5 46 Q28.5 41.5 32 41.5 Q35.5 41.5 35.5 46 Q35.5 50 32 50 Q28.5 50 28.5 46 Z" {...fuerte} />
+          <path d="M30.5 46 H33.5" {...t} strokeWidth={1.6} />
+        </>
+      );
+      extra = <path d="M52 15 Q54 12 56 15 Q58 12 60 15 Q60 18 56 21 Q52 18 52 15 Z" {...t} strokeWidth={1.6} />;
+      break;
+    case "boca-abierta":
+      boca = <ellipse cx="32" cy="45.5" rx="4" ry="2.6" {...fuerte} />;
+      break;
+    case "cachetes":
+      // La cabeza con los cachetes hacia afuera, como un globo.
+      cabeza = (
+        <path
+          d="M14 40 A23 23 0 1 1 50 40 Q61 44 52 52 Q44 57 32 57 Q20 57 12 52 Q3 44 14 40 Z"
+          {...fuerte}
+        />
+      );
+      boca = <path d="M29.5 46 Q32 44.5 34.5 46" {...fuerte} />;
+      break;
+    case "cabeza":
+      giro = "rotate(-18 32 56)";
+      boca = <path d="M26 44 Q32 48 38 44" {...t} />;
+      break;
+    case "ojos-cerrados":
+      ojos = <path d="M20 31 Q24 34.5 28 31 M36 31 Q40 34.5 44 31" {...fuerte} />;
+      boca = <path d="M28 46 Q32 44 36 46" {...t} />;
+      break;
+  }
+
+  return (
+    <svg className="sena-cara" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <g transform={giro}>
+        {cabeza}
+        {cejas}
+        {ojos}
+        <path d="M32 34 L30 40 H33" {...t} strokeWidth={1.6} />
+        {boca}
+      </g>
+      {extra}
+    </svg>
+  );
+}
 
 export function AyudasTruco() {
   return (
@@ -204,22 +326,23 @@ export function AyudasTruco() {
               <span>Las señas más comunes</span>
             </summary>
             <div className="ayuda-cuerpo">
-              <table className="ayuda-tabla">
-                <thead>
-                  <tr>
-                    <th scope="col">Seña</th>
-                    <th scope="col">Quiere decir</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SENAS.map(([sena, significado]) => (
-                    <tr key={sena}>
-                      <th scope="row">{sena}</th>
-                      <td>{significado}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <p>Los dibujos están como en un espejo: copiá la cara tal cual la ves.</p>
+              <ul className="senas">
+                {SENAS.map(({ gesto, sena, significa, carta }) => (
+                  <li key={gesto} className="sena">
+                    <div className="sena-dibujo">
+                      <Cara gesto={gesto} />
+                      {carta ? (
+                        <span className="sena-naipe">
+                          <Naipe numero={carta[0]} palo={carta[1]} />
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="sena-gesto">{sena}</p>
+                    <p className="sena-significa">{significa}</p>
+                  </li>
+                ))}
+              </ul>
               <p className="ayuda-nota">
                 Las señas cambian según la mesa y la zona: conviene acordarlas con tu compañero antes de
                 empezar.
