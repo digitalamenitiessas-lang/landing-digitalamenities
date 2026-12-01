@@ -86,8 +86,8 @@ type Gesto =
   | "labio"
   | "trompita"
   | "boca-abierta"
-  | "cachetes"
-  | "cabeza"
+  | "oreja"
+  | "oliendo"
   | "ojos-cerrados";
 
 const SENAS: { gesto: Gesto; sena: string; significa: string; carta?: [number, Palo?] }[] = [
@@ -98,8 +98,8 @@ const SENAS: { gesto: Gesto; sena: string; significa: string; carta?: [number, P
   { gesto: "labio", sena: "Morderse el labio de abajo", significa: "Un tres", carta: [3] },
   { gesto: "trompita", sena: "Hacer trompita, como un beso", significa: "Un dos", carta: [2] },
   { gesto: "boca-abierta", sena: "Abrir apenas la boca", significa: "Un ancho falso" },
-  { gesto: "cachetes", sena: "Inflar los cachetes", significa: "Flor" },
-  { gesto: "cabeza", sena: "Inclinar la cabeza", significa: "Tengo buen envido" },
+  { gesto: "oreja", sena: "Tocarse la oreja", significa: "Flor" },
+  { gesto: "oliendo", sena: "Fruncir la cara, como oliendo algo", significa: "Tengo buen envido" },
   { gesto: "ojos-cerrados", sena: "Cerrar los ojos", significa: "No tengo nada" }
 ];
 
@@ -123,12 +123,12 @@ function Cara({ gesto }: { gesto: Gesto }) {
 
   const cabezaQuieta = <circle cx="32" cy="33" r="23" {...t} />;
 
-  let cabeza = cabezaQuieta;
   let cejas = cejasQuietas;
   let ojos = ojosAbiertos;
   let boca = bocaQuieta;
   let extra: React.ReactNode = null;
-  let inclina = false;
+  let extraQuieto: React.ReactNode = null;
+  let mano = false;
   let subeCejas = false;
 
   switch (gesto) {
@@ -183,19 +183,23 @@ function Cara({ gesto }: { gesto: Gesto }) {
     case "boca-abierta":
       boca = <ellipse cx="32" cy="45.5" rx="4" ry="2.6" {...fuerte} />;
       break;
-    case "cachetes":
-      // La cabeza con los cachetes hacia afuera, como un globo.
-      cabeza = (
+    case "oreja":
+      // Las orejas están siempre; la mano sube desde abajo hasta la oreja.
+      extraQuieto = <path d="M10 27 Q4 27 4 33 Q4 39 10 39 M54 27 Q60 27 60 33 Q60 39 54 39" {...t} />;
+      mano = true;
+      break;
+    case "oliendo":
+      // Cejas juntas, ojos achinados, la nariz arrugada y oliendo.
+      cejas = <path d="M19 24 L28.5 27.5 M45 24 L35.5 27.5" {...fuerte} />;
+      ojos = <path d="M21 32 Q24 30.5 27 32 M37 32 Q40 30.5 43 32" {...fuerte} />;
+      boca = <path d="M27.5 46.5 Q30 44 32 45.5 Q34 44 36.5 46.5" {...fuerte} />;
+      extra = (
         <path
-          d="M14 40 A23 23 0 1 1 50 40 Q61 44 52 52 Q44 57 32 57 Q20 57 12 52 Q3 44 14 40 Z"
-          {...fuerte}
+          d="M29.5 31.5 Q32 30.5 34.5 31.5 M30 34 Q32 33.2 34 34 M26.5 39 Q24.5 40.5 25.5 43 M37.5 39 Q39.5 40.5 38.5 43"
+          {...t}
+          strokeWidth={1.5}
         />
       );
-      boca = <path d="M29.5 46 Q32 44.5 34.5 46" {...fuerte} />;
-      break;
-    case "cabeza":
-      inclina = true;
-      boca = <path d="M26 44 Q32 48 38 44" {...t} />;
       break;
     case "ojos-cerrados":
       ojos = <path d="M20 31 Q24 34.5 28 31 M36 31 Q40 34.5 44 31" {...fuerte} />;
@@ -220,14 +224,26 @@ function Cara({ gesto }: { gesto: Gesto }) {
 
   return (
     <svg className="sena-cara" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <g className={inclina ? "cara-inclina" : undefined}>
-        {capa(cabezaQuieta, cabeza)}
+      {extraQuieto}
+      <g>
+        {cabezaQuieta}
         {subeCejas ? <g className="cara-sube">{cejas}</g> : capa(cejasQuietas, cejas)}
         {capa(ojosAbiertos, ojos)}
         <path d="M32 34 L30 40 H33" {...t} strokeWidth={1.6} />
         {capa(bocaQuieta, boca)}
       </g>
       {extra ? <g className="cara-sena">{extra}</g> : null}
+      {mano ? (
+        <g className="cara-mano">
+          {/* El índice apoyado en la oreja, con el puño abajo */}
+          <path
+            d="M53 64 L53.5 38 Q53.5 34.5 56.5 34.5 Q59.5 34.5 59.5 38 L60 50 Q64 50 64 55 L64 64 Z"
+            {...t}
+            fill="#fff"
+          />
+          <path d="M54 52 Q57 50.5 60 52" {...t} strokeWidth={1.5} />
+        </g>
+      ) : null}
     </svg>
   );
 }

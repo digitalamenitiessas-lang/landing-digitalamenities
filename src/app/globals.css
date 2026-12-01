@@ -3194,17 +3194,11 @@ button.link-arrow:disabled {
   opacity: 0;
 }
 
-.cara-inclina {
-  transform: rotate(-18deg);
-  transform-box: view-box;
-  transform-origin: 32px 56px;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .sena-cara .cara-quieto,
   .sena-cara .cara-sena,
   .sena-cara .cara-sube,
-  .sena-cara .cara-inclina {
+  .sena-cara .cara-mano {
     animation: 3.6s ease-in-out var(--retraso, 0s) infinite;
   }
 
@@ -3220,8 +3214,8 @@ button.link-arrow:disabled {
     animation-name: cara-sube;
   }
 
-  .sena-cara .cara-inclina {
-    animation-name: cara-inclina;
+  .sena-cara .cara-mano {
+    animation-name: cara-mano;
   }
 }
 
@@ -3240,9 +3234,10 @@ button.link-arrow:disabled {
   50%, 86% { transform: translateY(5px); }
 }
 
-@keyframes cara-inclina {
-  0%, 40%, 96%, 100% { transform: rotate(-18deg); }
-  50%, 86% { transform: none; }
+/* La mano baja hasta salir del dibujo y vuelve a la oreja. */
+@keyframes cara-mano {
+  0%, 40%, 96%, 100% { transform: none; }
+  50%, 86% { transform: translateY(32px); }
 }
 
 @media (min-width: 1024px) {
