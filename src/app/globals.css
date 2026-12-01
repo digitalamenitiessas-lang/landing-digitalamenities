@@ -3185,6 +3185,66 @@ button.link-arrow:disabled {
   transform-origin: bottom right;
 }
 
+/*
+ * La cara va y viene entre quieta y haciendo la seña. El estado de base es
+ * la seña: si la animación no corre (o se pide menos movimiento), se ve eso.
+ * Los retrasos son negativos para que cada cara ya esté en marcha al cargar.
+ */
+.cara-quieto {
+  opacity: 0;
+}
+
+.cara-inclina {
+  transform: rotate(-18deg);
+  transform-box: view-box;
+  transform-origin: 32px 56px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sena-cara .cara-quieto,
+  .sena-cara .cara-sena,
+  .sena-cara .cara-sube,
+  .sena-cara .cara-inclina {
+    animation: 3.6s ease-in-out var(--retraso, 0s) infinite;
+  }
+
+  .sena-cara .cara-quieto {
+    animation-name: cara-quieto;
+  }
+
+  .sena-cara .cara-sena {
+    animation-name: cara-sena;
+  }
+
+  .sena-cara .cara-sube {
+    animation-name: cara-sube;
+  }
+
+  .sena-cara .cara-inclina {
+    animation-name: cara-inclina;
+  }
+}
+
+@keyframes cara-sena {
+  0%, 40%, 96%, 100% { opacity: 1; }
+  50%, 86% { opacity: 0; }
+}
+
+@keyframes cara-quieto {
+  0%, 40%, 96%, 100% { opacity: 0; }
+  50%, 86% { opacity: 1; }
+}
+
+@keyframes cara-sube {
+  0%, 40%, 96%, 100% { transform: none; }
+  50%, 86% { transform: translateY(5px); }
+}
+
+@keyframes cara-inclina {
+  0%, 40%, 96%, 100% { transform: rotate(-18deg); }
+  50%, 86% { transform: none; }
+}
+
 @media (min-width: 1024px) {
   .sena-naipe {
     transform: rotate(8deg) scale(0.8);

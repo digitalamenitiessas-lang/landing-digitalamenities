@@ -121,16 +121,20 @@ function Cara({ gesto }: { gesto: Gesto }) {
   );
   const bocaQuieta = <path d="M27 45 H37" {...t} />;
 
-  let cabeza = <circle cx="32" cy="33" r="23" {...t} />;
+  const cabezaQuieta = <circle cx="32" cy="33" r="23" {...t} />;
+
+  let cabeza = cabezaQuieta;
   let cejas = cejasQuietas;
   let ojos = ojosAbiertos;
   let boca = bocaQuieta;
   let extra: React.ReactNode = null;
-  let giro: string | undefined;
+  let inclina = false;
+  let subeCejas = false;
 
   switch (gesto) {
     case "cejas":
       cejas = <path d="M18 19 Q24 13 30 18 M34 18 Q40 13 46 19" {...fuerte} />;
+      subeCejas = true;
       ojos = (
         <>
           <circle cx="24" cy="30" r="3" {...t} />
@@ -190,7 +194,7 @@ function Cara({ gesto }: { gesto: Gesto }) {
       boca = <path d="M29.5 46 Q32 44.5 34.5 46" {...fuerte} />;
       break;
     case "cabeza":
-      giro = "rotate(-18 32 56)";
+      inclina = true;
       boca = <path d="M26 44 Q32 48 38 44" {...t} />;
       break;
     case "ojos-cerrados":
@@ -199,16 +203,31 @@ function Cara({ gesto }: { gesto: Gesto }) {
       break;
   }
 
+  /**
+   * La animación va y viene entre la cara quieta y la seña. Lo que no cambia
+   * se dibuja una vez; lo que cambia, dos veces (quieto y seña) y se funden.
+   * Sin animación (o con «reducir movimiento») queda la seña.
+   */
+  const capa = (quieto: React.ReactNode, sena: React.ReactNode) =>
+    quieto === sena ? (
+      sena
+    ) : (
+      <>
+        <g className="cara-quieto">{quieto}</g>
+        <g className="cara-sena">{sena}</g>
+      </>
+    );
+
   return (
     <svg className="sena-cara" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <g transform={giro}>
-        {cabeza}
-        {cejas}
-        {ojos}
+      <g className={inclina ? "cara-inclina" : undefined}>
+        {capa(cabezaQuieta, cabeza)}
+        {subeCejas ? <g className="cara-sube">{cejas}</g> : capa(cejasQuietas, cejas)}
+        {capa(ojosAbiertos, ojos)}
         <path d="M32 34 L30 40 H33" {...t} strokeWidth={1.6} />
-        {boca}
+        {capa(bocaQuieta, boca)}
       </g>
-      {extra}
+      {extra ? <g className="cara-sena">{extra}</g> : null}
     </svg>
   );
 }
@@ -328,8 +347,9 @@ export function AyudasTruco() {
             <div className="ayuda-cuerpo">
               <p>Los dibujos están como en un espejo: copiá la cara tal cual la ves.</p>
               <ul className="senas">
-                {SENAS.map(({ gesto, sena, significa, carta }) => (
-                  <li key={gesto} className="sena">
+                {SENAS.map(({ gesto, sena, significa, carta }, i) => (
+                  // Cada cara arranca en otro momento, para que no se muevan todas juntas.
+                  <li key={gesto} className="sena" style={{ "--retraso": `${-i * 0.45}s` } as React.CSSProperties}>
                     <div className="sena-dibujo">
                       <Cara gesto={gesto} />
                       {carta ? (
