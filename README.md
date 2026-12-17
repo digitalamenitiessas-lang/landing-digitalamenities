@@ -57,7 +57,12 @@ responde 503 y no envía nada; el resto del sitio funciona igual.
 - **Agregar un caso**: sumarlo a `casos.ts`, poner su `slug` en `caseStudies` y
   agregar `og-<slug>.jpg` (1200×630). La página, el sitemap y los metadatos salen
   solos; el recorrido de la home se arma a mano en `historia.tsx`.
-- **Qué se puede afirmar**: ver `docs/rediseno-landing.md`.
+- **Herramientas en la home** (`components/herramientas/herramientas-home.tsx`):
+  muestras que funcionan. La de truco corre un ejemplo, salvo que el teléfono
+  tenga una partida empezada: ahí muestra esa y guarda lo que se anote. Comparten
+  la lógica con cada herramienta (`truco-partida`, `cuenta-gastos`, `qr`).
+- **Qué se puede afirmar**: el inventario y el origen de cada dato están en notas
+  internas. No van en el repositorio, que es público.
 
 ## Pendientes conocidos
 

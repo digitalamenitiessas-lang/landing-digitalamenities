@@ -4,100 +4,20 @@ import { useEffect, useState } from "react";
 
 import { Icon } from "@/components/icon";
 import { linkCompartirWhatsApp, useGuardado } from "@/components/herramientas/use-guardado";
+import {
+  CLAVE_TRUCO,
+  esPartida,
+  Fosforos,
+  nombreDe,
+  PARTIDA_INICIAL,
+  sumarPunto,
+  type Equipo,
+  type Partida
+} from "@/components/herramientas/truco-partida";
 import { medir } from "@/lib/medir";
 
-type Equipo = 0 | 1;
-type Meta = 15 | 30;
-
-type Partida = {
-  meta: Meta;
-  nombres: [string, string];
-  puntos: [number, number];
-  /** Para deshacer: cada anotación, en orden. */
-  historial: { equipo: Equipo; delta: 1 | -1 }[];
-};
-
-const INICIAL: Partida = {
-  meta: 30,
-  nombres: ["Nosotros", "Ellos"],
-  puntos: [0, 0],
-  historial: []
-};
-
-const esPartida = (v: unknown): v is Partida => {
-  const p = v as Partida;
-  return (
-    !!p &&
-    (p.meta === 15 || p.meta === 30) &&
-    Array.isArray(p.nombres) && p.nombres.length === 2 && p.nombres.every((n) => typeof n === "string") &&
-    Array.isArray(p.puntos) && p.puntos.length === 2 &&
-    p.puntos.every((n) => Number.isInteger(n) && n >= 0 && n <= p.meta) &&
-    Array.isArray(p.historial)
-  );
-};
-
-const nombreDe = (p: Partida, e: Equipo) => p.nombres[e].trim() || (e === 0 ? "Nosotros" : "Ellos");
-
-/**
- * Los porotos: grupos de 5 dibujados como un cuadrado (4 lados) cruzado por la
- * diagonal, como se anota en la mesa. A 30, la raya separa las malas de las
- * buenas.
- */
-function Fosforos({ puntos, meta }: { puntos: number; meta: Meta }) {
-  const grupos = meta / 5;
-  const lado = 30;
-  const gap = 10;
-  const corte = meta === 30 ? 3 : -1;
-  const alto = grupos * (lado + gap) + (corte > 0 ? 14 : 0);
-
-  const trazos = (n: number) => {
-    const l = lado;
-    const lineas = [
-      [3, 2, l - 3, 2],
-      [l - 2, 3, l - 2, l - 3],
-      [l - 3, l - 2, 3, l - 2],
-      [2, l - 3, 2, 3],
-      [4, 4, l - 4, l - 4]
-    ];
-    return lineas.slice(0, n);
-  };
-
-  return (
-    <svg
-      className="fosforos"
-      viewBox={`-2 -2 ${lado + 4} ${alto + 2}`}
-      width={lado + 4}
-      height={alto + 2}
-      aria-hidden="true"
-      focusable="false"
-    >
-      {Array.from({ length: grupos }, (_, g) => {
-        const enGrupo = Math.max(0, Math.min(5, puntos - g * 5));
-        const y = g * (lado + gap) + (corte > 0 && g >= corte ? 14 : 0);
-        return (
-          <g key={g} transform={`translate(0 ${y})`}>
-            <rect className="fosforos-guia" x="0" y="0" width={lado} height={lado} />
-            {trazos(enGrupo).map(([x1, y1, x2, y2], i) => (
-              <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />
-            ))}
-          </g>
-        );
-      })}
-      {corte > 0 ? (
-        <line
-          className="fosforos-corte"
-          x1="-2"
-          x2={lado + 2}
-          y1={corte * (lado + gap) + 2}
-          y2={corte * (lado + gap) + 2}
-        />
-      ) : null}
-    </svg>
-  );
-}
-
 export function AnotadorTruco() {
-  const [partida, setPartida, cargado] = useGuardado("da:truco", INICIAL, esPartida);
+  const [partida, setPartida, cargado] = useGuardado(CLAVE_TRUCO, PARTIDA_INICIAL, esPartida);
   const [pantallaPrendida, setPantallaPrendida] = useState(true);
   const [anuncio, setAnuncio] = useState("");
   const [hayWakeLock, setHayWakeLock] = useState(false);
@@ -143,13 +63,10 @@ export function AnotadorTruco() {
   };
 
   const anotar = (equipo: Equipo, delta: 1 | -1) => {
-    const actual = puntos[equipo];
-    const siguiente = Math.max(0, Math.min(meta, actual + delta));
-    if (siguiente === actual) return;
-    const nuevos: [number, number] = [...puntos] as [number, number];
-    nuevos[equipo] = siguiente;
-    aplicar({ ...partida, puntos: nuevos, historial: [...partida.historial, { equipo, delta }] }, "");
-    if (siguiente === meta) medir("truco_partida_terminada");
+    const siguiente = sumarPunto(partida, equipo, delta);
+    if (siguiente === partida) return;
+    aplicar(siguiente, "");
+    if (siguiente.puntos[equipo] === meta) medir("truco_partida_terminada");
     else if (!partida.historial.length) medir("truco_partida_empezada");
   };
 

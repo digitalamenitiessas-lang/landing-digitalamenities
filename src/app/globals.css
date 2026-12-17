@@ -494,6 +494,26 @@ button {
   height: 22px;
 }
 
+/* Acceso directo mientras el menú está plegado. */
+.header-herramientas {
+  position: relative;
+  z-index: 61;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: -8px;
+  margin-left: auto;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (max-width: 349px) {
+  .header-herramientas {
+    display: none;
+  }
+}
+
 .mobile-menu-toggle {
   position: relative;
   z-index: 61;
@@ -646,6 +666,7 @@ button {
   }
 
   .mobile-menu-toggle,
+  .header-herramientas,
   .nav-mobile-only,
   .menu-footer {
     display: none;
@@ -1938,6 +1959,259 @@ button {
 
   .demo-reparto label small {
     font-size: 0.8125rem;
+  }
+}
+
+/* ── Herramientas gratis (en la home) ──────────────────────── */
+
+/* Vuelve la pileta de la portada: estos amenities son los nuestros. */
+.herramientas-home {
+  position: relative;
+  padding: var(--section-y) 0;
+}
+
+.herramientas-home > .container {
+  position: relative;
+}
+
+.herramientas-home .section-head .lead,
+.herramientas-puente {
+  color: var(--ink);
+}
+
+.muestras {
+  display: grid;
+  gap: var(--col-gap);
+}
+
+.muestra {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.6vw, 36px);
+  background: var(--white);
+}
+
+.muestra h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: var(--tr-head);
+}
+
+.muestra-para {
+  margin-bottom: var(--s1);
+  font-size: var(--fs-small);
+  color: var(--ink-3);
+}
+
+.muestra > .button {
+  margin-top: auto;
+}
+
+.muestra-truco {
+  --entre: clamp(28px, 5vw, 72px);
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--entre);
+  width: 100%;
+  margin-top: var(--s5);
+}
+
+.muestra-equipo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.muestra-equipo + .muestra-equipo::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(var(--entre) / -2);
+  width: 1px;
+  background: var(--line);
+}
+
+.muestra-nombre {
+  overflow: hidden;
+  max-width: 100%;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.muestra-puntos {
+  font-size: clamp(3.5rem, 2.4rem + 4.6vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: var(--tr-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.muestra-equipo .fosforos {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin-block: var(--s4);
+}
+
+.muestra-equipo .fosforos line:not(.fosforos-corte) {
+  stroke-width: 2.4;
+}
+
+.muestra-equipo .button {
+  width: 100%;
+  max-width: 280px;
+  font-size: 1.125rem;
+}
+
+.muestra-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  width: 100%;
+  margin-block: var(--s3) var(--s4);
+  font-size: 0.9375rem;
+}
+
+.muestra-estado button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.muestra-estado button:disabled {
+  visibility: hidden;
+}
+
+.muestra-gastos {
+  width: 100%;
+  margin-block: var(--s4) var(--s5);
+}
+
+.muestra-montos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+}
+
+.muestra-montos label > span {
+  display: block;
+  margin-bottom: var(--s1);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.muestra-montos input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.muestra-montos input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* Alto de dos transferencias: que la tarjeta no salte al escribir. */
+.muestra-cuenta {
+  min-height: 80px;
+  margin-top: var(--s3);
+  color: var(--ink);
+}
+
+.muestra-cuenta li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-block: 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.muestra-cuenta b {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.muestra-whatsapp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(112px, 34%, 190px);
+  gap: var(--s4);
+  align-items: center;
+}
+
+.muestra-texto {
+  margin-block: var(--s3) var(--s5);
+  font-size: 0.9375rem;
+}
+
+.muestra-whatsapp .button {
+  white-space: nowrap;
+}
+
+.muestra-qr {
+  width: 100%;
+  max-width: 190px;
+  height: auto;
+}
+
+@media (max-width: 359px) {
+  .muestra-whatsapp {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.herramientas-puente {
+  margin-top: var(--s5);
+}
+
+.herramientas-puente button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .muestras {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .muestra-grande {
+    grid-row: span 2;
+  }
+
+  .muestra-truco {
+    margin-block: auto 0;
+    padding-top: var(--s5);
+  }
+
+  .muestra-grande > .muestra-estado {
+    margin-block: var(--s4) auto;
   }
 }
 
@@ -4317,6 +4591,18 @@ button.link-arrow:disabled {
 /* Sin JavaScript y sin bloquear nada: donde el navegador no lo soporta, las
    piezas quedan quietas en su lugar final. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Cada fósforo se apoya de una punta a la otra. */
+  .muestra-equipo .fosforos line:not(.fosforos-corte) {
+    stroke-dasharray: 1;
+    animation: apoyar 320ms var(--ease);
+  }
+
+  @keyframes apoyar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
   /* Al cargar, las pantallas emergen de la pileta. Usa translate para no
      pisar el transform que mueve el scroll. */
   .pieza {
@@ -4454,6 +4740,23 @@ button.link-arrow:disabled {
     @keyframes correr {
       from {
         transform: translateX(14%);
+      }
+    }
+
+    /* El QR se imprime de arriba hacia abajo. */
+    .muestra-qr path {
+      animation: imprimir linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 42%;
+    }
+
+    @keyframes imprimir {
+      from {
+        clip-path: inset(0 0 100% 0);
+      }
+
+      to {
+        clip-path: inset(0 0 0 0);
       }
     }
 

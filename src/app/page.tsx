@@ -7,6 +7,7 @@ import { Celular } from "@/components/celular";
 import { ContactModal } from "@/components/contact-modal";
 import { ContactTrigger } from "@/components/contact-trigger";
 import { HistoriaCasaFe, HistoriaHotel, HistoriaMalala } from "@/components/historia";
+import { HerramientasHome } from "@/components/herramientas/herramientas-home";
 import { Icon } from "@/components/icon";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { OptionalLink } from "@/components/optional-link";
@@ -182,6 +183,9 @@ export default function Home() {
           <HistoriaHotel caso={datosHistoria("hotel-mediterraneo")} />
           <HistoriaMalala caso={datosHistoria("malala")} />
         </section>
+
+        {/* ── Herramientas gratis ──────────────────────────── */}
+        <HerramientasHome />
 
         {/* ── Soluciones ───────────────────────────────────── */}
         <section className="section" id="soluciones" aria-labelledby="soluciones-title">

@@ -1,9 +1,9 @@
 "use client";
 
-import qrcode from "qrcode-generator";
 import { useState } from "react";
 
 import { Icon } from "@/components/icon";
+import { MARGEN, matrizQr } from "@/components/herramientas/qr";
 import { useGuardado } from "@/components/herramientas/use-guardado";
 import { medir } from "@/lib/medir";
 
@@ -50,24 +50,6 @@ export function armarLink(pais: string, numero: string, mensaje: string): string
   if (!telefono) return null;
   const texto = mensaje.trim();
   return `https://wa.me/${telefono}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
-}
-
-const MARGEN = 4; // módulos de borde blanco que pide el estándar
-
-function matrizQr(texto: string) {
-  // El link ya viene codificado con %XX: es todo ASCII, así que el modo Byte
-  // por defecto de la librería alcanza.
-  const qr = qrcode(0, "M");
-  qr.addData(texto);
-  qr.make();
-  const n = qr.getModuleCount();
-  let d = "";
-  for (let y = 0; y < n; y++) {
-    for (let x = 0; x < n; x++) {
-      if (qr.isDark(y, x)) d += `M${x + MARGEN} ${y + MARGEN}h1v1h-1z`;
-    }
-  }
-  return { n, d };
 }
 
 function descargar(nombre: string, url: string) {

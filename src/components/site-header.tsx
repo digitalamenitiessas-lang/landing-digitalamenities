@@ -118,6 +118,11 @@ export function SiteHeader() {
           />
         </Link>
 
+        {/* Con el menú plegado, las herramientas quedan a un toque igual. */}
+        <Link className="header-herramientas" href="/herramientas" onClick={() => setIsOpen(false)}>
+          Herramientas
+        </Link>
+
         <button
           type="button"
           ref={toggleRef}
