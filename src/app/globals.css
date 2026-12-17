@@ -3,7 +3,7 @@
    Orden: tokens · base · layout · buttons · header · venecitas ·
           portada · clientes · proyectos · demos · soluciones ·
           cómo trabajamos · productos · preguntas · página de caso ·
-          contacto · footer · cta-bar · modal · herramientas ·
+          contacto · footer · modal · herramientas ·
           motion · reduced-motion
    Breakpoints (min-width): 640 · 1024 · 1280.
    Reglas de marca: esquinas rectas, sin sombras, blur solo en el
@@ -104,14 +104,6 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 16px);
   -webkit-text-size-adjust: 100%;
-}
-
-/* Bajo 640 la barra fija de contacto tapa el borde inferior: reservamos ese
-   espacio para que el foco de teclado nunca quede escondido (WCAG 2.4.11). */
-@media (max-width: 639px) {
-  html {
-    scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
-  }
 }
 
 /* clip (no hidden): no crea un contenedor de scroll, así el header y el título
@@ -3025,50 +3017,6 @@ button {
 
   .footer-col-products {
     grid-column: 11 / 13;
-  }
-}
-
-/* ── Barra de contacto mobile ─────────────────────────────── */
-
-.cta-bar {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  display: flex;
-  gap: 12px;
-  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  transform: translateY(100%);
-  visibility: hidden;
-  transition:
-    transform 240ms var(--ease),
-    visibility 0s linear 240ms;
-}
-
-.cta-bar.is-visible {
-  transform: none;
-  visibility: visible;
-  transition:
-    transform 240ms var(--ease),
-    visibility 0s;
-}
-
-.cta-bar-main {
-  flex: 1;
-  min-height: 48px;
-}
-
-.cta-bar-icon {
-  flex: none;
-  width: 48px;
-  min-height: 48px;
-  padding: 0;
-}
-
-@media (min-width: 640px) {
-  .cta-bar {
-    display: none;
   }
 }
 

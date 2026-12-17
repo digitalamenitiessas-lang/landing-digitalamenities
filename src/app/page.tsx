@@ -9,7 +9,6 @@ import { ContactTrigger } from "@/components/contact-trigger";
 import { HistoriaCasaFe, HistoriaHotel, HistoriaMalala } from "@/components/historia";
 import { HerramientasHome } from "@/components/herramientas/herramientas-home";
 import { Icon } from "@/components/icon";
-import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { OptionalLink } from "@/components/optional-link";
 import { Reveal } from "@/components/reveal";
 import { SectionHead } from "@/components/section-head";
@@ -385,8 +384,6 @@ export default function Home() {
       </main>
 
       <SiteFooter />
-
-      <MobileCtaBar />
 
       <script
         type="application/ld+json"
