@@ -157,7 +157,11 @@ export const solutions: Solution[] = [
         text: "reservas, limpieza y cierres de turno",
         href: "/casos/hotel-mediterraneo"
       },
-      { label: "La Vieja Escuela", text: "stock, producción y personal del bar" }
+      {
+        label: "La Vieja Escuela",
+        text: "stock, producción y compras de dos sucursales",
+        href: "/casos/la-vieja-escuela"
+      }
     ]
   },
   {
@@ -175,7 +179,11 @@ export const solutions: Solution[] = [
     title: "Integraciones y automatizaciones",
     description: "Conectamos los programas que ya usás y evitamos que alguien cargue dos veces lo mismo.",
     proofs: [
-      { label: "La Vieja Escuela", text: "sigue vendiendo con Fudo y las ventas llegan solas" },
+      {
+        label: "La Vieja Escuela",
+        text: "sigue vendiendo con Fudo y las ventas llegan solas",
+        href: "/casos/la-vieja-escuela"
+      },
       { label: "Casa Fe", text: "revisa todos los días qué planes renovar y avisa", href: "/casos/casa-fe" }
     ]
   },
@@ -195,7 +203,11 @@ export const solutions: Solution[] = [
         text: "consultas al sistema desde Claude o ChatGPT",
         href: "/casos/malala"
       },
-      { label: "Miska Muska", text: "un bot que toma pedidos por WhatsApp" }
+      {
+        label: "Miska Muska",
+        text: "un bot que toma pedidos por WhatsApp",
+        href: "/casos/miska-muska"
+      }
     ]
   }
 ];
@@ -233,14 +245,22 @@ export const faqs: Faq[] = [
 
 export const caseStudies: CaseStudy[] = [
   {
-    // Logo sacado de la foto de perfil de @casafe.pilates (150 px), pasado a
-    // tinta negra. Si el estudio pasa el archivo original, reemplazarlo.
-    name: "Casa Fe",
-    category: "Pilates",
-    result: "Turnos, cupos, listas de espera y cobros funcionando desde el día de apertura.",
-    logo: "/assets/clients/casa-fe-logo.png",
-    link: instagramPost("DfVa1JnmfIi"),
-    slug: "casa-fe"
+    name: "Miska Muska",
+    category: "Pastelería",
+    result: "Sistema de pedidos con un bot de IA que atiende por WhatsApp las 24 horas.",
+    // Versión monocroma (letras sin el disco rosa) para que tenga contraste en gris.
+    logo: "/assets/clients/miskamuska-logo-mono.png",
+    logoScale: 0.85,
+    slug: "miska-muska"
+  },
+  {
+    name: "La Vieja Escuela",
+    category: "Bar café",
+    result: "Compras, stock y producción de dos sucursales, sincronizados con Fudo.",
+    logo: "/assets/clients/la-vieja-escuela.jpg",
+    logoScale: 1.1,
+    link: instagramPost("DgK0rNjlXR0"),
+    slug: "la-vieja-escuela"
   },
   {
     name: "Hotel Mediterráneo",
@@ -252,6 +272,16 @@ export const caseStudies: CaseStudy[] = [
     slug: "hotel-mediterraneo"
   },
   {
+    // Logo sacado de la foto de perfil de @casafe.pilates (150 px), pasado a
+    // tinta negra. Si el estudio pasa el archivo original, reemplazarlo.
+    name: "Casa Fe",
+    category: "Pilates",
+    result: "Turnos, cupos, listas de espera y cobros funcionando desde el día de apertura.",
+    logo: "/assets/clients/casa-fe-logo.png",
+    link: instagramPost("DfVa1JnmfIi"),
+    slug: "casa-fe"
+  },
+  {
     name: "Malala",
     category: "Belleza",
     // Sin turnos a propósito: ver las notas internas antes de sumarlos.
@@ -260,14 +290,6 @@ export const caseStudies: CaseStudy[] = [
     logoScale: 1.1,
     link: instagramPost("Deu-fBQmcwa"),
     slug: "malala"
-  },
-  {
-    name: "La Vieja Escuela",
-    category: "Bar café",
-    result: "Compras, stock y producción de dos sucursales, sincronizados con Fudo.",
-    logo: "/assets/clients/la-vieja-escuela.jpg",
-    logoScale: 1.1,
-    link: instagramPost("DgK0rNjlXR0")
   },
   {
     // Categoría y resultado redactados por nosotros: el dueño puede ajustarlos.
@@ -286,14 +308,6 @@ export const caseStudies: CaseStudy[] = [
     // Es un sello redondo con mucho detalle: sin escala queda chico al lado
     // de los logos horizontales.
     logoScale: 1.3
-  },
-  {
-    name: "Miska Muska",
-    category: "Pastelería",
-    result: "Sistema de pedidos con un bot de IA que atiende por WhatsApp las 24 horas.",
-    // Versión monocroma (letras sin el disco rosa) para que tenga contraste en gris.
-    logo: "/assets/clients/miskamuska-logo-mono.png",
-    logoScale: 0.85
   },
   {
     name: "Bonivibe",

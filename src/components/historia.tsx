@@ -7,6 +7,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Agua } from "@/components/agua";
 import { Captura } from "@/components/captura";
 import { Celular } from "@/components/celular";
+import { DemoFudo } from "@/components/demo-fudo";
+import { DemoPedido } from "@/components/demo-pedido";
 import { DemoReparto } from "@/components/demo-reparto";
 import { DemoReserva } from "@/components/demo-reserva";
 import { Icon } from "@/components/icon";
@@ -23,6 +25,8 @@ type HistoriaProps = {
   /** Pie de la escena: qué es captura y qué es recreación. */
   nota: (paso: number) => string;
   escena: (paso: number) => ReactNode;
+  /** Escena a la izquierda y texto a la derecha, para alternar. */
+  espejo?: boolean;
 };
 
 /**
@@ -30,7 +34,7 @@ type HistoriaProps = {
  * que cruza la línea de lectura cambia lo que pasa en ella. El texto está
  * siempre en la página, así que sin JavaScript se lee igual.
  */
-function Historia({ caso, nota, escena }: HistoriaProps) {
+function Historia({ caso, nota, escena, espejo = false }: HistoriaProps) {
   const texto = useRef<HTMLDivElement>(null);
   const [paso, setPaso] = useState(0);
 
@@ -71,7 +75,7 @@ function Historia({ caso, nota, escena }: HistoriaProps) {
   const clase = (indice: number) => `historia-paso${indice === paso ? " es-activo" : ""}`;
 
   return (
-    <article className={`historia historia-${caso.slug}`}>
+    <article className={`historia historia-${caso.slug}${espejo ? " historia-espejo" : ""}`}>
       <div className="historia-texto" ref={texto}>
         <div className={clase(0)} data-paso={0}>
           <p className="historia-rubro">{caso.rubro}</p>
@@ -117,6 +121,50 @@ export function HistoriaCasaFe({ caso }: { caso: DatosHistoria }) {
 }
 
 const ANCHO_ESCENA = "(min-width: 1024px) 70vw, 90vw";
+
+export function HistoriaMiska({ caso }: { caso: DatosHistoria }) {
+  return (
+    <Historia
+      caso={caso}
+      nota={(paso) =>
+        paso === 2
+          ? "Chat y pedido de ejemplo. Podés marcar el comprobante."
+          : "Chat de ejemplo. Podés elegir la torta."
+      }
+      escena={(paso) => <DemoPedido paso={paso} />}
+    />
+  );
+}
+
+export function HistoriaLaViejaEscuela({ caso }: { caso: DatosHistoria }) {
+  return (
+    <Historia
+      caso={caso}
+      espejo
+      nota={(paso) =>
+        paso === 2 ? "Datos de ejemplo." : "Datos de ejemplo. Podés vender otro."
+      }
+      escena={(paso) => (
+        <div className="escena-lve">
+          <div className="lve-venta">
+            <DemoFudo paso={paso} />
+          </div>
+          <div
+            className="entra entra-producir"
+            data-visible={paso === 2}
+            data-onda={paso === 2 ? "" : undefined}
+          >
+            <Celular
+              src="/assets/casos/lve-cel-producir.webp"
+              alt="Qué producir, en el celular de la cocina: medialunas, pan y bollitos con lo que falta para el mínimo en cada sucursal y el botón Lo hice."
+              sizes="(min-width: 640px) 260px, 90vw"
+            />
+          </div>
+        </div>
+      )}
+    />
+  );
+}
 
 export function HistoriaHotel({ caso }: { caso: DatosHistoria }) {
   return (

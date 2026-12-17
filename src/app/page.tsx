@@ -6,7 +6,7 @@ import { CaseLogo } from "@/components/case-logo";
 import { Celular } from "@/components/celular";
 import { ContactModal } from "@/components/contact-modal";
 import { ContactTrigger } from "@/components/contact-trigger";
-import { HistoriaCasaFe, HistoriaHotel, HistoriaMalala } from "@/components/historia";
+import { HistoriaHotel, HistoriaLaViejaEscuela, HistoriaMiska } from "@/components/historia";
 import { HerramientasHome } from "@/components/herramientas/herramientas-home";
 import { Icon } from "@/components/icon";
 import { OptionalLink } from "@/components/optional-link";
@@ -94,12 +94,12 @@ export default function Home() {
 
               <figure className="pieza pieza-celular">
                 <Celular
-                  src="/assets/casos/casafe-cel-reservar.webp"
-                  alt="Reserva de una clase de pilates desde el celular, con los lugares libres de cada horario."
+                  src="/assets/casos/miska-cel-bandeja.webp"
+                  alt="Chat de una pastelería en el que el bot le toma a una clienta el pedido de una torta."
                   sizes="(min-width: 1024px) 270px, (min-width: 640px) 30vw, 56vw"
                   priority
                 />
-                <figcaption>Una alumna reserva su clase</figcaption>
+                <figcaption>Un bot toma un pedido</figcaption>
               </figure>
 
               <figure className="pieza pieza-chat">
@@ -118,7 +118,7 @@ export default function Home() {
             </div>
           </div>
           <p className="container nota-demo">
-            Pantallas de Hotel Mediterráneo y Casa&nbsp;Fe, con datos de ejemplo.
+            Pantallas de Hotel Mediterráneo y Miska&nbsp;Muska, con datos de ejemplo.
           </p>
         </section>
 
@@ -178,9 +178,9 @@ export default function Home() {
               }
             />
           </div>
-          <HistoriaCasaFe caso={datosHistoria("casa-fe")} />
+          <HistoriaMiska caso={datosHistoria("miska-muska")} />
+          <HistoriaLaViejaEscuela caso={datosHistoria("la-vieja-escuela")} />
           <HistoriaHotel caso={datosHistoria("hotel-mediterraneo")} />
-          <HistoriaMalala caso={datosHistoria("malala")} />
         </section>
 
         {/* ── Herramientas gratis ──────────────────────────── */}

@@ -37,6 +37,8 @@
   --arena: #cdbda4;
   --noche: #14394f;
   --cafe: #4b392e;
+  --rosa: #e8b3c5;
+  --pizarra: #234a3f;
   --focus: #000;
 
   /* type */
@@ -1129,6 +1131,16 @@ button {
   border-top: 1px solid var(--line);
 }
 
+.historia-miska-muska {
+  --plano: var(--rosa);
+  --sobre: var(--ink);
+}
+
+.historia-la-vieja-escuela {
+  --plano: var(--pizarra);
+  --sobre: var(--white);
+}
+
 .historia-casa-fe {
   --plano: var(--arena);
   --sobre: var(--ink);
@@ -1298,6 +1310,23 @@ button {
   container-type: inline-size;
 }
 
+/* La Vieja Escuela: la venta y, al final, el celular de la cocina. */
+.escena-lve {
+  position: relative;
+  height: 100%;
+}
+
+.lve-venta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 800ms var(--ease),
+    opacity 600ms var(--ease);
+}
+
 /* Si se llega con el teclado al ticket tapado, vuelve al frente. */
 .historia-escena[data-en="2"] .malala-ticket:has(:focus-visible) {
   z-index: 2;
@@ -1330,6 +1359,24 @@ button {
   /* La pantalla de atrás ya es la del teléfono. */
   .entra-celular {
     display: none;
+  }
+
+  /* El celular de la cocina ocupa toda la escena, sin el marco. */
+  .entra-producir {
+    inset: 0;
+  }
+
+  .entra-producir .celular {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .entra-producir .celular img {
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 0 14%;
   }
 
   .entra-chat {
@@ -1387,6 +1434,21 @@ button {
     left: 0;
   }
 
+  .lve-venta {
+    width: min(100%, 640px);
+  }
+
+  .historia-escena[data-en="2"] .lve-venta {
+    opacity: 0.5;
+    transform: translate(-62%, -50%) scale(0.9);
+  }
+
+  .entra-producir {
+    right: 4%;
+    bottom: -8%;
+    width: clamp(190px, 36%, 270px);
+  }
+
   /* El menú de Malala es un poco más ancho. */
   .entra-liquidacion .sin-menu {
     aspect-ratio: 1.28;
@@ -1423,16 +1485,16 @@ button {
     padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
   }
 
-  /* El hotel va espejado. */
-  .historia-hotel-mediterraneo {
+  /* Una sí y una no, la escena va a la izquierda. */
+  .historia-espejo {
     grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
   }
 
-  .historia-hotel-mediterraneo .historia-escena {
+  .historia-espejo .historia-escena {
     order: -1;
   }
 
-  .historia-hotel-mediterraneo .historia-texto {
+  .historia-espejo .historia-texto {
     padding-right: max(var(--gutter), calc((100vw - var(--container)) / 2));
     padding-left: clamp(32px, 4.5vw, 80px);
   }
@@ -1451,7 +1513,8 @@ button {
    porque recortada así no se entiende. */
 @media (min-width: 460px) and (max-width: 639px) {
   .escena-hotel,
-  .escena-malala {
+  .escena-malala,
+  .escena-lve {
     max-width: 400px;
     margin-inline: auto;
   }
@@ -1951,6 +2014,504 @@ button {
 
   .demo-reparto label small {
     font-size: 0.8125rem;
+  }
+}
+
+/* Pedido de Miska Muska: el chat se escribe y el pedido entra al panel. */
+/* La fila toma el alto de la escena: si no, el chat crece con los mensajes y
+   el pedido queda afuera. */
+.historia-miska-muska .historia-escena {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.demo-pedido {
+  --menta: #2d7a74; /* 4.9:1 con blanco */
+
+  position: relative;
+  height: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.pedido-chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  max-height: 620px;
+  border: 7px solid #0b0b0b;
+  border-radius: 30px;
+  background: #fbf1f4;
+  transition: transform 800ms var(--ease);
+}
+
+.pedido-chat-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #ecd6dd;
+  background: var(--white);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.pedido-chat-titulo > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f7c9da;
+  color: #b0306a;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+.pedido-chat-titulo small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+/* Lo último queda abajo y lo viejo sale por arriba. */
+.pedido-chat ol {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  overflow: hidden;
+  min-height: 0;
+  padding: 10px 10px 12px;
+  transition: padding-bottom 600ms var(--ease);
+}
+
+.pedido-chat li {
+  max-width: 86%;
+  padding: 7px 11px 8px;
+  border-radius: 14px;
+  background: var(--white);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ink);
+  animation: pedido-entra 380ms var(--ease) both;
+}
+
+.pedido-chat li[data-de="cliente"] {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.pedido-chat li[data-de="bot"] {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: #dcefec;
+}
+
+.pedido-chat li[data-de="hora"] {
+  align-self: center;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  animation: none;
+}
+
+@keyframes pedido-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.pedido-opciones {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.pedido-opciones button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--menta);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pedido-opciones button[aria-pressed="true"] {
+  background: var(--menta);
+  color: var(--white);
+}
+
+.pedido-opciones small {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pedido-escribe {
+  display: flex;
+  gap: 4px;
+  padding-block: 12px !important;
+}
+
+.pedido-escribe span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4f8f89;
+  animation: pedido-puntos 1s infinite;
+}
+
+.pedido-escribe span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.pedido-escribe span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes pedido-puntos {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* El pedido, como queda en el panel del equipo. */
+.pedido-panel {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  padding: 12px 14px 14px;
+  border: 1px solid #e3cbd3;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 14px 34px rgba(60, 20, 35, 0.22);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px);
+  transition:
+    opacity 450ms var(--ease),
+    transform 700ms var(--ease),
+    visibility 0s 700ms;
+}
+
+.pedido-panel[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* El panel no tapa la respuesta del bot. */
+.demo-pedido[data-pedido="true"] .pedido-chat ol {
+  padding-bottom: 196px;
+}
+
+.pedido-panel-titulo {
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.pedido-quien {
+  color: var(--ink);
+}
+
+.pedido-quien b {
+  margin-right: 4px;
+}
+
+.pedido-plata {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.pedido-plata span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: #2f6b3a;
+}
+
+.pedido-plata span[data-debe] {
+  color: var(--danger);
+}
+
+.pedido-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.pedido-estado > span {
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.pedido-estado > span[data-estado="borrador"] {
+  background: #fbefc8;
+  color: #6e5100;
+}
+
+.pedido-estado > span[data-estado="confirmado"] {
+  background: #dcefec;
+  color: #1d5f5a;
+}
+
+.pedido-estado button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--menta);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@container (min-width: 560px) {
+  .demo-pedido {
+    max-width: 640px;
+  }
+
+  .pedido-chat {
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+
+  /* Con lugar al costado, el chat se corre y el pedido entra a su derecha. */
+  .demo-pedido[data-pedido="true"] .pedido-chat {
+    transform: translateX(-42%);
+  }
+
+  .demo-pedido[data-pedido="true"] .pedido-chat ol {
+    padding-bottom: 12px;
+  }
+
+  .pedido-panel {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: min(46%, 300px);
+    transform: translate(40px, -50%);
+  }
+
+  .pedido-panel[data-visible="true"] {
+    transform: translateY(-50%);
+  }
+}
+
+/* Venta en Fudo de La Vieja Escuela: el ticket descuenta el stock. */
+.demo-fudo {
+  --pizarra-tinta: #1d4037;
+
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.fudo-ticket,
+.fudo-stock {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.fudo-origen {
+  margin-bottom: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.fudo-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.fudo-ticket .fudo-origen {
+  grid-column: 1 / -1;
+}
+
+.fudo-ticket ul {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.fudo-ticket li span {
+  display: inline-block;
+  min-width: 1.4em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fudo-ticket button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--pizarra-tinta);
+  border-radius: 22px;
+  background: var(--white);
+  color: var(--pizarra-tinta);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fudo-ticket button:disabled {
+  border-color: #b9c4c0;
+  color: #6f7c78;
+  cursor: default;
+}
+
+.fudo-vendidos {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+/* Flecha de la venta al stock: hacia abajo, o hacia la derecha con lugar. */
+.fudo-flecha {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  height: 16px;
+  background: var(--sobre);
+  opacity: 0.35;
+  transition: opacity 500ms var(--ease);
+}
+
+.fudo-flecha::after {
+  position: absolute;
+  bottom: -2px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--sobre);
+  border-bottom: 2px solid var(--sobre);
+  transform: rotate(45deg);
+  content: "";
+}
+
+.demo-fudo[data-vendido="true"] .fudo-flecha {
+  opacity: 1;
+}
+
+.fudo-stock li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 7px;
+  border-top: 1px solid var(--line);
+  transition: background-color 500ms var(--ease);
+}
+
+.fudo-stock li:first-child {
+  border-top: 0;
+}
+
+.fudo-insumo b,
+.fudo-insumo small {
+  display: block;
+  line-height: 1.3;
+}
+
+.fudo-insumo b {
+  font-size: 0.9375rem;
+}
+
+.fudo-insumo small {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.fudo-cant {
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.fudo-cant small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.fudo-stock li[data-estado="cerca"] small,
+.fudo-stock li[data-estado="cerca"] .fudo-cant {
+  color: #8a5a00;
+}
+
+.fudo-stock li[data-estado="bajo"] small,
+.fudo-stock li[data-estado="bajo"] .fudo-cant {
+  color: var(--danger);
+}
+
+@container (min-width: 560px) {
+  .demo-fudo {
+    grid-template-columns: minmax(0, 0.85fr) 28px minmax(0, 1.15fr);
+    gap: 10px;
+    align-items: center;
+    max-width: 640px;
+  }
+
+  .fudo-ticket {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 16px 18px;
+  }
+
+  .fudo-ticket button {
+    justify-self: start;
+  }
+
+  .fudo-stock {
+    padding: 16px 18px;
+  }
+
+  .fudo-flecha {
+    width: 100%;
+    height: 2px;
+  }
+
+  .fudo-flecha::after {
+    top: -4px;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    transform: rotate(-45deg);
   }
 }
 
@@ -2573,6 +3134,15 @@ button {
   --plano: var(--cafe);
 }
 
+.ficha-miska-muska {
+  --sobre: var(--ink);
+  --plano: var(--rosa);
+}
+
+.ficha-la-vieja-escuela {
+  --plano: var(--pizarra);
+}
+
 .ficha-portada {
   padding-top: var(--s5);
 }
@@ -2627,11 +3197,7 @@ button {
 .ficha-escena figcaption {
   max-width: 70ch;
   margin-top: var(--s4);
-  color: var(--white);
-}
-
-.ficha-casa-fe .ficha-escena figcaption {
-  color: var(--ink);
+  color: var(--sobre, var(--white));
 }
 
 .ficha-relato {

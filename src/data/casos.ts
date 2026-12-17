@@ -26,7 +26,7 @@ export type Pantalla = {
 export type Paso = { titulo: string; texto: string; imagen: string; alt: string };
 
 export type Caso = {
-  slug: "casa-fe" | "hotel-mediterraneo" | "malala";
+  slug: "miska-muska" | "la-vieja-escuela" | "hotel-mediterraneo" | "casa-fe" | "malala";
   nombre: string;
   rubro: string;
   titular: string;
@@ -46,6 +46,291 @@ export type Caso = {
 const img = (nombre: string) => `/assets/casos/${nombre}.webp`;
 
 export const casos: Caso[] = [
+  {
+    slug: "miska-muska",
+    nombre: "Miska Muska",
+    rubro: "Pastelería",
+    titular: "El bot toma el pedido por WhatsApp y lo deja anotado en el panel.",
+    bajada:
+      "Un bot con IA que atiende los chats y un panel donde el equipo ve cada conversación y cada pedido.",
+    problema:
+      "Los encargos de tortas, desayunos y cajas llegan por chat y a cualquier hora. Cada uno lleva varias preguntas antes de quedar anotado: qué producto, para qué día, cómo se retira y si ya se pagó.",
+    solucion:
+      "Un bot que conoce el catálogo atiende el chat, cotiza y carga el pedido. El equipo ve todo en un panel: los chats, los pedidos que esperan el comprobante y las conversaciones que necesitan a una persona.",
+    historia: {
+      problema:
+        "Los encargos llegan por chat a cualquier hora, y cada uno lleva varias preguntas antes de quedar anotado.",
+      pasos: [
+        {
+          titulo: "El bot atiende y muestra lo que hay",
+          texto: "Pregunta para cuándo, ofrece lo del catálogo y cotiza. Lo que el local apaga, el bot no lo ofrece."
+        },
+        {
+          titulo: "El pedido llega al panel",
+          texto: "Queda en borrador hasta que entra el comprobante. Si un chat necesita a alguien, el equipo lo toma."
+        }
+      ],
+      ademas: "También maneja el catálogo, los cursos, las campañas y los pedidos cargados a mano."
+    },
+    funciones: [
+      {
+        titulo: "Bot",
+        items: [
+          "Atiende por WhatsApp y Telegram",
+          "Busca en el catálogo, cotiza y manda la foto del producto",
+          "Carga el pedido con día, franja de retiro, envío y dedicatoria",
+          "Inscribe en los cursos",
+          "Pasa la conversación a una persona cuando hace falta, con un resumen"
+        ]
+      },
+      {
+        titulo: "Panel del equipo",
+        items: [
+          "Bandeja con todos los chats y los que necesitan atención",
+          "Tomar una conversación y responder desde el panel",
+          "Pedidos por estado, del borrador a la entrega",
+          "Comprobante, cobro, facturación y comanda de cada pedido"
+        ]
+      },
+      {
+        titulo: "Catálogo",
+        items: [
+          "Productos que se prenden y se apagan en el día",
+          "La carta que el bot manda cuando se la piden",
+          "Cursos con sus turnos",
+          "Campañas para fechas especiales"
+        ]
+      }
+    ],
+    portada: {
+      id: "bandeja",
+      titulo: "Bandeja",
+      texto: "Cada conversación con lo que respondió el bot, la ficha del cliente y el pedido que se armó.",
+      escritorio: img("miska-bandeja"),
+      celular: img("miska-cel-bandeja"),
+      alt: "Bandeja de Miska Muska: la lista de chats y una conversación en la que el bot le toma a una clienta el pedido de una torta, que aparece al costado como borrador."
+    },
+    pantallas: [
+      {
+        id: "pedidos",
+        titulo: "Pedidos",
+        texto: "Qué hay para hoy, qué falta cobrar y en qué estado está cada pedido.",
+        escritorio: img("miska-pedidos"),
+        celular: img("miska-cel-pedidos"),
+        alt: "Pedidos de Miska Muska con los totales del día y la lista de pedidos, cada uno con su fecha de retiro, lo que se debe y su estado."
+      },
+      {
+        id: "catalogo",
+        titulo: "Catálogo",
+        texto: "Lo que se apaga acá deja de existir para el bot: no lo ofrece ni lo cotiza.",
+        escritorio: img("miska-catalogo"),
+        celular: img("miska-cel-catalogo"),
+        alt: "Catálogo de Miska Muska con los productos disponibles hoy, cada uno con su precio y un interruptor para apagarlo."
+      }
+    ],
+    metaDescripcion:
+      "Cómo es el sistema de Miska Muska, pastelería: un bot con IA que toma pedidos por WhatsApp y un panel con los chats, los pedidos y el catálogo."
+  },
+  {
+    slug: "la-vieja-escuela",
+    nombre: "La Vieja Escuela",
+    rubro: "Bar café, dos sucursales",
+    titular: "Lo que se vende en Fudo le dice a la cocina qué producir.",
+    bajada:
+      "Stock, producción, compras y envíos entre las dos sucursales, a partir de las ventas de Fudo.",
+    problema:
+      "Venden con Fudo y una sola cocina produce para los dos locales. Hacía falta que el stock, la producción y las compras salieran de esas ventas, sin cambiar de programa de caja.",
+    solucion:
+      "Cada producto de la carta sabe qué insumos lleva. Lo vendido en Fudo baja el stock, la cocina ve qué le falta a cada sucursal y el sistema sugiere qué pedir a cada proveedor.",
+    historia: {
+      problema: "Venden con Fudo y una sola cocina produce para los dos locales.",
+      pasos: [
+        {
+          titulo: "Lo que se vende en Fudo baja del stock",
+          texto: "Cada producto de la carta sabe qué lleva. Un café con leche y dos medialunas descuentan leche, café y medialunas."
+        },
+        {
+          titulo: "La cocina sabe qué producir",
+          texto: "Ve lo que falta para el mínimo en cada sucursal. Y con lo vendido en las últimas dos semanas, el sistema sugiere qué pedir a cada proveedor."
+        }
+      ],
+      ademas: "También lleva los envíos a la otra sucursal, el fichaje del equipo y los reportes de costos."
+    },
+    funciones: [
+      {
+        titulo: "Stock",
+        items: [
+          "Stock sincronizado con Fudo, en los dos sentidos",
+          "Insumos por área, con mínimos y los críticos marcados",
+          "Conteo guiado y aviso de faltantes",
+          "Consumo de cada insumo según las ventas y las recetas"
+        ]
+      },
+      {
+        titulo: "Cocina",
+        items: [
+          "Qué producir para llegar al mínimo de cada sucursal",
+          "Producción cargada desde el celular, con «Lo hice»",
+          "Envíos a la otra sucursal y su recepción",
+          "Lista de lo que produce la cocina y los mínimos de cada local"
+        ]
+      },
+      {
+        titulo: "Compras y equipo",
+        items: [
+          "Qué pedir a cada proveedor, según el consumo y su día de entrega",
+          "Recepción de la mercadería",
+          "Ventas y tickets sincronizados desde Fudo",
+          "Fichaje del equipo y reportes de costos"
+        ]
+      }
+    ],
+    portada: {
+      id: "producir",
+      titulo: "Qué producir",
+      texto: "Lo que falta para el mínimo en cada sucursal, con lo ya producido descontado.",
+      escritorio: img("lve-producir"),
+      celular: img("lve-cel-producir"),
+      alt: "Pantalla Qué producir de La Vieja Escuela: cada producto de la cocina con cuánto falta en cada sucursal y el botón Lo hice."
+    },
+    pantallas: [
+      {
+        id: "stock",
+        titulo: "Stock",
+        texto: "Cada insumo con lo que hay, su mínimo y cuándo se contó por última vez.",
+        escritorio: img("lve-stock"),
+        celular: img("lve-cel-stock"),
+        alt: "Stock de La Vieja Escuela por área, con los insumos bajo el mínimo marcados en rojo y la conexión con Fudo activa."
+      },
+      {
+        id: "envios",
+        titulo: "Envíos a la otra sucursal",
+        texto: "Qué se mandó, quién lo mandó y si ya llegó.",
+        escritorio: img("lve-envios"),
+        celular: img("lve-cel-envios"),
+        alt: "Envíos de la cocina a la otra sucursal: uno en camino y otro recibido, con el detalle de lo que llevaba cada uno."
+      },
+      {
+        id: "lista",
+        titulo: "Lista y mínimos",
+        texto: "Lo que produce la cocina y cuánto tiene que haber en cada local.",
+        escritorio: img("lve-lista"),
+        celular: img("lve-cel-lista"),
+        alt: "Lista de productos de la cocina con el mínimo de cada sucursal y lo que falta en cada una."
+      }
+    ],
+    metaDescripcion:
+      "Cómo es el sistema de La Vieja Escuela, bar café con dos sucursales: stock conectado con Fudo, qué producir, envíos entre locales y compras."
+  },
+  {
+    slug: "hotel-mediterraneo",
+    nombre: "Hotel Mediterráneo",
+    rubro: "Hotelería",
+    titular: "Recepción, limpieza y caja trabajan sobre la misma información.",
+    bajada:
+      "Un sistema para manejar el hotel completo, con un asistente que responde y carga reservas.",
+    problema:
+      "En un hotel, una salida mueve a todos: recepción libera la habitación, limpieza la prepara y caja cierra la cuenta. Hacía falta que cada área viera lo mismo, al mismo tiempo.",
+    solucion:
+      "Reunimos reservas, habitaciones, limpieza, novedades y cierres de caja en un solo sistema. Cuando un huésped se va, la habitación pasa a limpieza y el equipo lo recibe en el teléfono.",
+    historia: {
+      problema:
+        "Cuando un huésped se va, se mueven todos. Hacía falta que cada área viera lo mismo, al mismo tiempo.",
+      pasos: [
+        {
+          titulo: "Se va un huésped y limpieza ya lo sabe",
+          texto: "La tarea llega al teléfono de quien limpia. El tablero muestra qué falta y quién está en cada habitación."
+        },
+        {
+          titulo: "El asistente conoce el hotel",
+          texto: "Se le pregunta como a una persona. Busca qué hay libre y ofrece cargar la reserva."
+        }
+      ],
+      ademas: "También maneja tarifas, novedades, cierre de caja por turno y el resumen del mes."
+    },
+    funciones: [
+      {
+        titulo: "Recepción",
+        items: [
+          "Calendario de reservas por habitación",
+          "Ingresos y salidas del día",
+          "Fichas de huéspedes",
+          "Libro de novedades entre turnos",
+          "Tarifas por temporada y promociones"
+        ]
+      },
+      {
+        titulo: "Limpieza",
+        items: [
+          "Tablero de habitaciones sucias, en limpieza y listas",
+          "Tareas asignadas a cada persona",
+          "Aviso en el teléfono cuando se libera una habitación",
+          "Registro de cuánto tardó cada una"
+        ]
+      },
+      {
+        titulo: "Administración",
+        items: [
+          "Cierre de caja por turno",
+          "Resumen del mes con ingresos, gastos y ocupación",
+          "Heladera: stock, ventas y margen",
+          "Registro de cambios y permisos por rol"
+        ]
+      },
+      {
+        titulo: "Asistente con IA",
+        items: [
+          "Consulta disponibilidad, huéspedes, pagos y tarifas",
+          "Carga reservas y tareas de limpieza, previa confirmación",
+          "Respeta los permisos de quien pregunta"
+        ]
+      }
+    ],
+    portada: {
+      id: "reservas",
+      titulo: "Reservas",
+      texto: "Todas las habitaciones y los días en una sola vista, con el estado de cada reserva.",
+      escritorio: img("hotel-reservas"),
+      celular: img("hotel-cel-reservas"),
+      alt: "Calendario de reservas del hotel: una fila por habitación y una barra de color por reserva."
+    },
+    pantallas: [
+      {
+        id: "habitaciones",
+        titulo: "Habitaciones",
+        texto: "Cuáles están libres, ocupadas, sucias o en mantenimiento, y quién está en cada una.",
+        escritorio: img("hotel-habitaciones"),
+        celular: img("hotel-cel-habitaciones"),
+        alt: "Estado de las habitaciones del hotel: disponibles, ocupadas, sucias y en mantenimiento."
+      },
+      {
+        id: "limpieza",
+        titulo: "Limpieza",
+        texto: "Quién está limpiando qué habitación, desde cuándo y cuánto falta.",
+        escritorio: img("hotel-limpieza"),
+        celular: img("hotel-cel-limpieza"),
+        alt: "Tablero de limpieza con las habitaciones pendientes, en limpieza y listas, y el avance de cada persona."
+      },
+      {
+        id: "mes",
+        titulo: "Resumen del mes",
+        texto: "Cuánto entró, cuánto salió y cuántas habitaciones se ocuparon cada noche.",
+        escritorio: img("hotel-mes"),
+        celular: img("hotel-cel-mes"),
+        alt: "Resumen mensual del hotel con ingresos, gastos, resultado y la ocupación día por día."
+      },
+      {
+        id: "asistente",
+        titulo: "Asistente con IA",
+        texto: "Se le pregunta como a una persona. Busca en el sistema y ofrece cargar la reserva.",
+        escritorio: img("hotel-atlas"),
+        celular: img("hotel-cel-atlas"),
+        alt: "El asistente Atlas responde qué habitaciones dobles hay libres del viernes al domingo y pregunta a nombre de quién cargar la reserva."
+      }
+    ],
+    metaDescripcion:
+      "Cómo es el sistema de Hotel Mediterráneo: reservas, habitaciones, limpieza, cierres de caja y un asistente con IA que conoce el hotel."
+  },
   {
     slug: "casa-fe",
     nombre: "Casa Fe",
@@ -171,115 +456,6 @@ export const casos: Caso[] = [
     ],
     metaDescripcion:
       "Cómo es el sistema de Casa Fe, estudio de pilates: agenda con cupos, reservas desde el celular, planes, cobros y pago a profesoras."
-  },
-  {
-    slug: "hotel-mediterraneo",
-    nombre: "Hotel Mediterráneo",
-    rubro: "Hotelería",
-    titular: "Recepción, limpieza y caja trabajan sobre la misma información.",
-    bajada:
-      "Un sistema para manejar el hotel completo, con un asistente que responde y carga reservas.",
-    problema:
-      "En un hotel, una salida mueve a todos: recepción libera la habitación, limpieza la prepara y caja cierra la cuenta. Hacía falta que cada área viera lo mismo, al mismo tiempo.",
-    solucion:
-      "Reunimos reservas, habitaciones, limpieza, novedades y cierres de caja en un solo sistema. Cuando un huésped se va, la habitación pasa a limpieza y el equipo lo recibe en el teléfono.",
-    historia: {
-      problema:
-        "Cuando un huésped se va, se mueven todos. Hacía falta que cada área viera lo mismo, al mismo tiempo.",
-      pasos: [
-        {
-          titulo: "Se va un huésped y limpieza ya lo sabe",
-          texto: "La tarea llega al teléfono de quien limpia. El tablero muestra qué falta y quién está en cada habitación."
-        },
-        {
-          titulo: "El asistente conoce el hotel",
-          texto: "Se le pregunta como a una persona. Busca qué hay libre y ofrece cargar la reserva."
-        }
-      ],
-      ademas: "También maneja tarifas, novedades, cierre de caja por turno y el resumen del mes."
-    },
-    funciones: [
-      {
-        titulo: "Recepción",
-        items: [
-          "Calendario de reservas por habitación",
-          "Ingresos y salidas del día",
-          "Fichas de huéspedes",
-          "Libro de novedades entre turnos",
-          "Tarifas por temporada y promociones"
-        ]
-      },
-      {
-        titulo: "Limpieza",
-        items: [
-          "Tablero de habitaciones sucias, en limpieza y listas",
-          "Tareas asignadas a cada persona",
-          "Aviso en el teléfono cuando se libera una habitación",
-          "Registro de cuánto tardó cada una"
-        ]
-      },
-      {
-        titulo: "Administración",
-        items: [
-          "Cierre de caja por turno",
-          "Resumen del mes con ingresos, gastos y ocupación",
-          "Heladera: stock, ventas y margen",
-          "Registro de cambios y permisos por rol"
-        ]
-      },
-      {
-        titulo: "Asistente con IA",
-        items: [
-          "Consulta disponibilidad, huéspedes, pagos y tarifas",
-          "Carga reservas y tareas de limpieza, previa confirmación",
-          "Respeta los permisos de quien pregunta"
-        ]
-      }
-    ],
-    portada: {
-      id: "reservas",
-      titulo: "Reservas",
-      texto: "Todas las habitaciones y los días en una sola vista, con el estado de cada reserva.",
-      escritorio: img("hotel-reservas"),
-      celular: img("hotel-cel-reservas"),
-      alt: "Calendario de reservas del hotel: una fila por habitación y una barra de color por reserva."
-    },
-    pantallas: [
-      {
-        id: "habitaciones",
-        titulo: "Habitaciones",
-        texto: "Cuáles están libres, ocupadas, sucias o en mantenimiento, y quién está en cada una.",
-        escritorio: img("hotel-habitaciones"),
-        celular: img("hotel-cel-habitaciones"),
-        alt: "Estado de las habitaciones del hotel: disponibles, ocupadas, sucias y en mantenimiento."
-      },
-      {
-        id: "limpieza",
-        titulo: "Limpieza",
-        texto: "Quién está limpiando qué habitación, desde cuándo y cuánto falta.",
-        escritorio: img("hotel-limpieza"),
-        celular: img("hotel-cel-limpieza"),
-        alt: "Tablero de limpieza con las habitaciones pendientes, en limpieza y listas, y el avance de cada persona."
-      },
-      {
-        id: "mes",
-        titulo: "Resumen del mes",
-        texto: "Cuánto entró, cuánto salió y cuántas habitaciones se ocuparon cada noche.",
-        escritorio: img("hotel-mes"),
-        celular: img("hotel-cel-mes"),
-        alt: "Resumen mensual del hotel con ingresos, gastos, resultado y la ocupación día por día."
-      },
-      {
-        id: "asistente",
-        titulo: "Asistente con IA",
-        texto: "Se le pregunta como a una persona. Busca en el sistema y ofrece cargar la reserva.",
-        escritorio: img("hotel-atlas"),
-        celular: img("hotel-cel-atlas"),
-        alt: "El asistente Atlas responde qué habitaciones dobles hay libres del viernes al domingo y pregunta a nombre de quién cargar la reserva."
-      }
-    ],
-    metaDescripcion:
-      "Cómo es el sistema de Hotel Mediterráneo: reservas, habitaciones, limpieza, cierres de caja y un asistente con IA que conoce el hotel."
   },
   {
     slug: "malala",
