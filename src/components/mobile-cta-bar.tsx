@@ -10,8 +10,8 @@ import { instagramUrl } from "@/data/site-content";
 /**
  * Barra fija de contacto para teléfonos (<640px, el resto lo oculta el CSS).
  * Aparece cuando los botones del hero ya salieron de pantalla y se esconde
- * sobre el cierre de Casos, Contacto y el footer, que ya tienen sus propios
- * botones (así nunca hay dos "Contanos tu proyecto" iguales a la vista).
+ * sobre el botón de Cómo trabajamos, Contacto y el footer, que ya tienen los
+ * suyos (así nunca hay dos "Contanos tu proyecto" iguales a la vista).
  */
 export function MobileCtaBar() {
   const [visible, setVisible] = useState(false);
@@ -22,10 +22,10 @@ export function MobileCtaBar() {
     }
 
     const heroActions = document.querySelector(".hero-actions");
-    const caseCta = document.querySelector(".case-cta");
+    const processCta = document.querySelector(".process-cta");
     const contact = document.getElementById("contacto");
     const footer = document.querySelector(".site-footer");
-    const targets = [heroActions, caseCta, contact, footer].filter(
+    const targets = [heroActions, processCta, contact, footer].filter(
       (element): element is Element => element !== null
     );
 
@@ -39,7 +39,7 @@ export function MobileCtaBar() {
       entries.forEach((entry) => intersecting.set(entry.target, entry.isIntersecting));
 
       const heroVisible = heroActions ? intersecting.get(heroActions) ?? true : false;
-      const otherCtaVisible = [caseCta, contact, footer].some(
+      const otherCtaVisible = [processCta, contact, footer].some(
         (element) => (element ? intersecting.get(element) ?? false : false)
       );
 

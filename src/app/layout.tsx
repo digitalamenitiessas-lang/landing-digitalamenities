@@ -20,9 +20,9 @@ const karla = localFont({
   display: "swap"
 });
 
-const title = "Digital Amenities | El confort también es digital";
+const title = "Digital Amenities | Software a medida para negocios";
 const description =
-  "Desarrollamos software a medida y productos propios para negocios que quieren diferenciarse: sistemas de gestión, tiendas online, bots con IA y plataformas para edificios y barrios privados.";
+  "Hacemos sistemas de gestión, aplicaciones, integraciones y automatizaciones con IA para negocios y empresas. Mirá los que ya están en uso en un hotel, un estudio de pilates y un salón de belleza.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

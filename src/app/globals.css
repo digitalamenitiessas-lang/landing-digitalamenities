@@ -1,11 +1,15 @@
 /* ─────────────────────────────────────────────────────────────
    Digital Amenities — hoja de estilos única, mobile-first.
-   Orden: tokens · base · layout · buttons · header · hero ·
-          sections · casos · proceso · productos · contacto ·
-          footer · cta-bar · modal · motion · reduced-motion
+   Orden: tokens · base · layout · buttons · header · venecitas ·
+          portada · clientes · proyectos · demos · soluciones ·
+          cómo trabajamos · productos · preguntas · página de caso ·
+          contacto · footer · cta-bar · modal · herramientas ·
+          motion · reduced-motion
    Breakpoints (min-width): 640 · 1024 · 1280.
    Reglas de marca: esquinas rectas, sin sombras, blur solo en el
    header scrolleado, plateado solo vía SVG oficial sobre negro.
+   Las curvas se usan solo donde las tiene lo que se muestra: un
+   teléfono o la interfaz de un cliente.
    ───────────────────────────────────────────────────────────── */
 
 /* ── Tokens ───────────────────────────────────────────────── */
@@ -25,6 +29,14 @@
   --dark-ink-2: #afafaf;
   --dark-line: rgba(255, 255, 255, 0.16);
   --danger: #b91c1c;
+
+  /* El acento de la marca es el agua de la pileta: el amenity más conocido.
+     --agua es para fondos y marcas; para texto, --agua-honda (6:1 sobre paper). */
+  --agua: #62bfca;
+  --agua-honda: #0a5f6b;
+  --arena: #cdbda4;
+  --noche: #14394f;
+  --cafe: #4b392e;
   --focus: #000;
 
   /* type */
@@ -268,12 +280,10 @@ button {
 
 .section-head {
   margin-bottom: var(--head-gap);
-  padding-top: var(--s5);
-  border-top: 1px solid var(--line-strong);
 }
 
 .section-head h2 {
-  max-width: 20ch;
+  max-width: 22ch;
   font-size: var(--fs-h2);
   line-height: var(--lh-head);
   letter-spacing: var(--tr-head);
@@ -282,18 +292,13 @@ button {
 @media (min-width: 1024px) {
   .section-head {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--col-gap);
+    align-items: end;
   }
 
-  .section-head > .label {
-    grid-column: 1 / 4;
-    margin-bottom: 0;
-    padding-top: 0.35em;
-  }
-
-  .section-head-main {
-    grid-column: 4 / 13;
+  .section-head .lead {
+    margin-top: 0;
   }
 }
 
@@ -400,15 +405,9 @@ button {
     background: var(--ink-2);
   }
 
-  /* "Ver casos" bajo 640 es un link: su hover de botón vive en el bloque
-     (min-width: 640px) del hero. */
-  .button-secondary:not(.hero-secondary):hover {
+  .button-secondary:hover {
     background: var(--ink);
     color: var(--white);
-  }
-
-  .hero-secondary:hover {
-    text-decoration-thickness: 2px;
   }
 
   .button-invert:hover {
@@ -461,7 +460,7 @@ button {
 }
 
 .site-header.is-scrolled::before {
-  background: rgba(241, 240, 241, 0.9);
+  background: rgba(241, 240, 241, 0.96);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -601,12 +600,6 @@ button {
   letter-spacing: -0.01em;
 }
 
-.nav-num {
-  margin-right: 0;
-  font-size: 0.875rem;
-  color: var(--ink-3);
-}
-
 .menu-footer {
   display: flex;
   flex-direction: column;
@@ -654,7 +647,6 @@ button {
 
   .mobile-menu-toggle,
   .nav-mobile-only,
-  .nav-num,
   .menu-footer {
     display: none;
   }
@@ -676,7 +668,8 @@ button {
 
   .site-nav-list {
     display: flex;
-    gap: 32px;
+    gap: clamp(18px, 2.2vw, 32px);
+    white-space: nowrap;
   }
 
   .site-nav-list li,
@@ -720,7 +713,19 @@ button {
 
   .header-cta {
     display: inline-flex;
-    margin-left: var(--s6);
+    margin-left: clamp(0px, 1vw, 8px);
+    white-space: nowrap;
+  }
+}
+
+/* Entre 1024 y 1200 el menú entra justo: el botón va sin flecha. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .header-cta {
+    padding: 0 16px;
+  }
+
+  .header-cta .icon {
+    display: none;
   }
 }
 
@@ -734,22 +739,91 @@ button {
   }
 }
 
-/* ── Hero ─────────────────────────────────────────────────── */
+/* ── Venecitas ────────────────────────────────────────────── */
 
-.hero {
-  padding-top: var(--s6);
-  padding-bottom: var(--section-y);
+/* El fondo de las pantallas es una pileta: venecitas cuadradas que solo
+   aclaran u oscurecen el color de atrás. Cada proyecto tiene su color. */
+.pileta,
+.plano,
+.ficha-escena::before {
+  background-color: var(--plano, var(--agua));
+  background-image: url("/assets/brand/venecitas.svg");
+  background-size: 336px 336px;
 }
 
-.hero h1 {
-  max-width: 15ch;
-  font-size: var(--fs-display);
+.plano {
+  padding: clamp(16px, 3.4vw, 48px);
+}
+
+/* Pantalla de computadora: recta y con filete, sin sombra. */
+.marco {
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background: var(--white);
+}
+
+.marco img,
+.celular img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.celular {
+  overflow: hidden;
+  border: 7px solid #0b0b0b;
+  border-radius: 30px;
+  background: #0b0b0b;
+}
+
+.celular img {
+  border-radius: 22px;
+}
+
+.nota-demo {
+  margin-top: var(--s3);
+  font-size: var(--fs-caption);
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+/* Destino de enlaces viejos: no ocupa lugar. */
+.ancla {
+  display: block;
+  scroll-margin-top: var(--header-h);
+}
+
+/* Bajo 640 la captura es la del celular: se recorta abajo para que no ocupe
+   dos pantallas de alto. */
+@media (max-width: 639px) {
+  .captura-doble {
+    aspect-ratio: 780 / 1240;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+/* En esta pantalla lo importante (el reparto) está abajo: va entera. */
+@media (max-width: 639px) {
+  .ficha-malala .ficha-escena .captura-doble {
+    aspect-ratio: auto;
+  }
+}
+
+/* ── Portada ──────────────────────────────────────────────── */
+
+.portada {
+  padding-top: var(--s6);
+}
+
+.portada h1 {
+  font-size: clamp(2.5rem, 1.15rem + 4.6vw, 5.125rem);
   line-height: var(--lh-tight);
   letter-spacing: var(--tr-display);
 }
 
-.hero-lead {
-  max-width: 44ch;
+.portada .lead {
+  margin-top: var(--s4);
 }
 
 .hero-actions {
@@ -759,339 +833,231 @@ button {
   margin-top: var(--s5);
 }
 
-.hero-actions .button-primary {
-  width: 100%;
+.pileta {
+  position: relative;
+  display: flow-root;
+  margin-top: calc(var(--s6) + 56px);
 }
 
-/* Bajo 640 "Ver casos" se ve como link con flecha, no como botón. */
-.hero-secondary {
-  align-self: flex-start;
-  justify-content: flex-start;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+.pileta-escena {
+  position: relative;
+  top: -56px;
+  height: 476px;
+  margin-bottom: -56px;
+}
+
+.pieza {
+  position: absolute;
+}
+
+.pieza figcaption {
+  margin-top: var(--s2);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  line-height: 1.3;
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
 }
 
-/* Bajo 640 los márgenes del hero y de las stats van un paso más ajustados
-   para que hero + 3 filas de stats entren en ~812px. */
-.hero-trust {
-  max-width: 52ch;
-  margin-top: var(--s4);
-  font-size: var(--fs-small);
-  font-weight: 300;
-  font-style: italic;
-  color: var(--ink-3);
-}
-
-/* Oculta en teléfonos: al no mostrarse, el observer de HeroLottie nunca se
-   dispara y la animación no se descarga. */
-.hero-visual {
+.pieza-panel {
   display: none;
 }
 
-.hero-frame {
-  padding: clamp(16px, 2vw, 28px);
-  border: 1px solid var(--line);
-  background: var(--white);
+.pieza-celular {
+  top: 0;
+  left: 0;
+  width: 55%;
 }
 
-.lottie-frame {
-  width: 100%;
-  /* Coincide con el viewBox recortado que arma hero-lottie.tsx. */
-  aspect-ratio: 442 / 210;
+/* En el teléfono el dibujo se corta en el borde de la pileta. */
+.pieza-celular .celular {
+  max-height: 404px;
 }
 
-.lottie-frame svg {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
+.pieza-chat {
+  top: 168px;
+  right: 0;
+  width: 54%;
 }
 
-.hero-frame figcaption {
-  margin-top: var(--s3);
-  font-size: var(--fs-caption);
-  font-weight: 300;
-  font-style: italic;
-  color: var(--ink-3);
-}
-
-.stats {
-  margin-top: var(--s6);
-  border-top: 1px solid var(--line-strong);
-}
-
-.stats > div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  /* center y no baseline: con baseline la bajada de 3 líneas arranca ~14px
-     más abajo y la última fila se va del primer pantallazo. */
-  align-items: center;
-  column-gap: var(--s4);
-  padding-block: var(--s3);
-  border-bottom: 1px solid var(--line);
-}
-
-.stats dt {
-  font-size: var(--fs-stat);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.stats dd {
-  font-size: var(--fs-small);
-  line-height: 1.45;
-  color: var(--ink-2);
+@media (max-width: 639px) {
+  /* El chat pisa la esquina del teléfono: su pie corta antes. */
+  .pieza-celular figcaption {
+    max-width: 78%;
+  }
 }
 
 @media (min-width: 640px) {
-  .hero {
+  .portada {
     padding-top: var(--s8);
-  }
-
-  .hero-trust {
-    margin-top: var(--s5);
   }
 
   .hero-actions {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    margin-top: var(--s6);
   }
 
-  .hero-actions .button-primary {
-    width: auto;
+  .pileta {
+    margin-top: calc(var(--s7) + 72px);
   }
 
-  .hero-secondary {
-    align-self: auto;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 24px;
-    border: 1px solid var(--ink);
-    text-decoration: none;
+  .pileta-escena {
+    top: -72px;
+    height: clamp(500px, 60vw, 730px);
+    margin-bottom: -72px;
   }
 
-  .hero-secondary-icon {
-    display: none;
-  }
-
-  .hero-visual {
+  .pieza-panel {
     display: block;
-    max-width: 560px;
-    margin-top: var(--s7);
+    top: 0;
+    left: 0;
+    width: 76%;
   }
 
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: var(--s7);
+  /* A la derecha del chat, que tapa la esquina de abajo. */
+  .pieza-panel figcaption {
+    padding-left: calc(37% + 16px);
   }
 
-  .stats > div {
-    display: block;
-    padding: var(--s5) var(--s4) 0;
-    border-bottom: 0;
+  .pieza-celular {
+    top: 9%;
+    right: 0;
+    left: auto;
+    width: clamp(190px, 25vw, 268px);
   }
 
-  .stats > div:first-child {
-    padding-left: 0;
+  .pieza-celular .celular {
+    max-height: none;
   }
 
-  .stats > div + div {
-    border-left: 1px solid var(--line);
-  }
-
-  .stats dd {
-    max-width: 24ch;
-    margin-top: var(--s3);
-  }
-}
-
-@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
-  .hero-secondary:hover {
-    background: var(--ink);
-    color: var(--white);
+  .pieza-chat {
+    top: auto;
+    right: auto;
+    bottom: 28px;
+    left: 3%;
+    width: 25%;
   }
 }
 
 @media (min-width: 1024px) {
-  .hero {
-    padding-top: var(--s9);
-  }
-
-  .hero-grid {
+  .portada-lado {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--col-gap);
-  }
-
-  .hero-copy {
-    grid-column: 1 / 8;
-  }
-
-  .hero-visual {
-    grid-column: 8 / 13;
-    align-self: center;
-    max-width: none;
-    margin-top: 0;
-  }
-
-  /* Marco más ajustado: la animación ocupa más del recuadro blanco y la
-     columna derecha no queda vacía al lado del h1. */
-  .hero-frame {
-    padding: var(--s4);
-  }
-
-  .hero-secondary {
-    min-height: 48px;
-  }
-
-  .stats {
-    margin-top: var(--s9);
-  }
-
-  .stats > div {
-    padding-top: var(--s6);
-  }
-}
-
-/* ── Secciones: 01 Qué es un amenity digital ──────────────── */
-
-.points li {
-  display: grid;
-  grid-template-columns: 4rem 1fr;
-  column-gap: var(--s4);
-  padding-block: var(--s5);
-  border-top: 1px solid var(--line);
-}
-
-.points li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.point-num {
-  grid-row: 1 / span 2;
-  font-size: var(--fs-h3);
-  font-weight: 300;
-  line-height: var(--lh-head);
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.points h3,
-.points p {
-  grid-column: 2;
-}
-
-.points h3 {
-  letter-spacing: -0.01em;
-}
-
-.points p {
-  margin-top: var(--s2);
-}
-
-@media (min-width: 1024px) {
-  .points {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--col-gap);
-  }
-
-  .points li,
-  .points li:last-child {
-    display: block;
-    padding: var(--s5) 0 0;
-    border-top: 1px solid var(--line-strong);
-    border-bottom: 0;
-  }
-
-  .point-num {
-    display: block;
-    font-size: var(--fs-stat);
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-
-  .points h3 {
+    align-items: end;
     margin-top: var(--s6);
   }
 
-  .points p {
-    max-width: 32ch;
-    margin-top: var(--s3);
+  .portada .lead {
+    grid-column: 1 / 7;
+    max-width: 48ch;
+    margin-top: 0;
+  }
+
+  .portada .hero-actions {
+    grid-column: 7 / 13;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    margin-top: 0;
   }
 }
 
-/* ── Casos ────────────────────────────────────────────────── */
+/* ── Clientes ─────────────────────────────────────────────── */
 
-.case-featured {
-  margin-bottom: var(--s7);
-  padding: clamp(20px, 3vw, 40px);
-  border: 1px solid var(--line-strong);
+.clientes {
+  padding-block: var(--s7) var(--s8);
 }
 
-.stat-value {
-  font-size: var(--fs-stat);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-label {
-  max-width: 26ch;
-  margin-top: var(--s3);
-  font-size: var(--fs-small);
-  color: var(--ink-2);
-}
-
-.case-featured-body {
-  margin-top: var(--s5);
-  padding-top: var(--s5);
-  border-top: 1px solid var(--line);
-}
-
-.case-featured .case-logo-box {
-  width: 140px;
-  margin-bottom: var(--s4);
-}
-
-.case-featured h3 {
-  margin-top: var(--s1);
+.clientes h2 {
+  font-size: 1rem;
   font-weight: 500;
 }
 
-.case-featured-text {
-  max-width: 56ch;
-  margin-top: var(--s3);
+.clientes-logos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s5) clamp(12px, 3vw, 36px);
+  margin-top: var(--s5);
 }
 
-.case-featured .link-arrow {
-  margin-top: var(--s3);
+.clientes-logos li {
+  text-align: center;
 }
 
-.case-logo-box {
+.clientes-logo {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  max-width: 140px;
-  height: 56px;
+  justify-content: center;
+  height: 44px;
 }
+
+.clientes-rubro {
+  display: block;
+  margin-top: var(--s2);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--ink-3);
+}
+
+/* En el teléfono no entran cinco rubros por fila: quedan en el desplegable. */
+@media (max-width: 539px) {
+  .clientes-rubro {
+    display: none;
+  }
+}
+
+.clientes .case-logo-img {
+  object-position: center;
+  transform-origin: center;
+}
+
+.clientes .wm-oakland b {
+  font-size: 1rem;
+}
+
+.clientes .wm-oakland small {
+  font-size: 0.5625rem;
+}
+
+.clientes-mas {
+  margin-top: var(--s5);
+  border-block: 1px solid var(--line);
+}
+
+.clientes-mas li {
+  padding-block: var(--s3);
+}
+
+.clientes-mas h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.clientes-mas h3 span {
+  margin-left: var(--s2);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+@media (min-width: 640px) {
+  .clientes-mas > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s7);
+    padding-bottom: var(--s4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .clientes-logos {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+/* ── Proyectos ────────────────────────────────────────────── */
 
 /* --logo-scale (data: logoScale) iguala el peso óptico entre logos. Los
    archivos ya vienen recortados al contenido, así que la escala solo corrige
@@ -1132,373 +1098,1410 @@ button {
   text-transform: uppercase;
 }
 
-.case-category {
-  font-size: var(--fs-small);
-  font-weight: 300;
-  font-style: italic;
-  color: var(--ink-3);
+.proyectos-head {
+  padding-top: var(--section-y);
 }
 
-/* Bajo 640 la grilla es una lista con logo a la izquierda. */
-.case-grid {
+/* Un caso contado con el scroll: la escena queda fija (sticky) y el texto
+   pasa al lado. En pantallas angostas la escena se fija arriba y el texto pasa
+   por debajo. Ningún ancestro puede tener overflow: hidden. */
+.historia {
+  --alto: max(52svh, 372px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.historia + .historia {
   border-top: 1px solid var(--line);
 }
 
-.case-grid > li {
-  border-bottom: 1px solid var(--line);
+.historia-casa-fe {
+  --plano: var(--arena);
+  --sobre: var(--ink);
 }
 
-.case-cell {
+.historia-hotel-mediterraneo {
+  --plano: var(--noche);
+  --sobre: var(--white);
+}
+
+.historia-malala {
+  --plano: var(--cafe);
+  --sobre: var(--white);
+}
+
+.historia-escena {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 1;
+  order: -1;
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: 64px 1fr;
-  column-gap: var(--s4);
-  padding: var(--s5) 0;
+  place-items: center;
+  overflow: hidden;
+  height: var(--alto);
+  margin: 0;
+  padding: 14px var(--gutter) 36px;
 }
 
-.case-cell > * {
-  grid-column: 2;
+.historia-escena > :not(.agua, figcaption) {
+  position: relative;
+  width: 100%;
 }
 
-.case-cell .case-logo-box {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  justify-content: center;
-  width: 64px;
-  max-width: none;
-  height: 64px;
-  background: var(--paper);
+.historia-escena > figcaption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 9px;
+  left: var(--gutter);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--sobre);
 }
 
-/* En el tile cuadrado de 64px los logos anchos ya quedan chicos: sin escala
-   óptica, solo un margen mínimo. */
-.case-cell .case-logo-img {
-  padding: 4px;
-  object-position: center;
-  transform: none;
+.agua {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-/* En la caja de 64px el wordmark va a un tamaño real menor (nunca un scale,
-   que lo dejaría por debajo de 13px a la vista). "Institute" no entra: el h3
-   ya dice el nombre completo. */
-.case-cell .wm-oakland b {
-  font-size: 0.9375rem;
+.historia-texto {
+  padding-inline: var(--gutter);
 }
 
-.case-cell .wm-oakland small {
-  display: none;
-}
-
-.case-cell h3 {
-  margin-top: var(--s1);
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.case-result {
-  margin-top: var(--s2);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-.case-cell .link-arrow {
-  margin-top: var(--s2);
-}
-
-.case-cta {
+.historia-paso {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: var(--s5);
-  margin-top: var(--s8);
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 38svh;
+  padding-block: var(--s6);
 }
 
-.case-cta p {
-  font-size: var(--fs-h3);
-  line-height: var(--lh-head);
+.historia-paso h3 {
+  font-size: clamp(2.125rem, 1.1rem + 2.5vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: var(--tr-head);
+}
+
+.historia-paso h4 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: var(--tr-head);
+  text-wrap: balance;
   color: var(--ink);
 }
 
+.historia-paso > p {
+  max-width: 42ch;
+  margin-top: var(--s3);
+}
+
+.historia-paso > .historia-rubro {
+  margin-top: 0;
+  color: var(--ink-3);
+}
+
+.historia-paso > .historia-titular {
+  font-size: var(--fs-lead);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.historia-paso > .button {
+  margin-top: var(--s5);
+}
+
+/* Pantalla de sistema sin su menú lateral (21,5 % del ancho que queda). */
+.sin-menu {
+  position: relative;
+}
+
 @media (min-width: 640px) {
-  .case-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    border: 1px solid var(--line);
-    background: var(--line);
-  }
-
-  .case-grid > li {
-    padding: 28px;
-    border-bottom: 0;
-    background: var(--white);
-  }
-
-  /* Con cantidad impar, la última celda ocupa las dos columnas. */
-  .case-grid > li:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .case-cell {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 0;
-  }
-
-  .case-cell .case-logo-box {
-    justify-content: flex-start;
+  .sin-menu {
+    aspect-ratio: 1.317;
     width: 100%;
-    max-width: 140px;
-    height: 56px;
-    margin-bottom: var(--s5);
-    background: none;
+    max-width: calc((var(--alto) - 120px) * 1.317);
+    margin-inline: auto;
   }
 
-  .case-cell .case-logo-img {
-    padding: 0;
-    object-position: left center;
-    transform: scale(var(--logo-scale, 1));
-  }
-
-  /* Placa de papel detrás de los wordmarks de texto, como en el tile mobile:
-     sin ella se leen como un título repetido y no como un logo. */
-  .case-cell .case-logo-box.is-wordmark {
-    justify-content: center;
-    width: auto;
+  .sin-menu img {
+    width: 121.5%;
     max-width: none;
-    align-self: flex-start;
-    padding-inline: var(--s4);
-    background: var(--paper);
-  }
-
-  .case-cell .wm-oakland b {
-    font-size: 1.25rem;
-  }
-
-  .case-cell .wm-oakland small {
-    display: block;
-  }
-
-  .case-cell .link-arrow {
-    margin-top: auto;
-    padding-top: var(--s3);
-  }
-
-  .case-cta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
+    margin-left: -21.5%;
   }
 }
 
-@media (min-width: 1024px) {
-  .case-featured {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
+/* Capas que se reemplazan dentro del mismo marco. */
+.capa {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.05);
+  transition:
+    opacity 500ms var(--ease),
+    transform 900ms var(--ease),
+    visibility 0s 500ms;
+}
+
+.capa[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* Piezas que entran a la escena desde abajo. */
+.entra {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(90px);
+  transition:
+    opacity 450ms var(--ease),
+    transform 800ms var(--ease),
+    visibility 0s 800ms;
+}
+
+.entra[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.escena-hotel > .marco,
+.malala-ticket {
+  position: relative;
+  transition: transform 800ms var(--ease);
+}
+
+.escena-malala {
+  container-type: inline-size;
+}
+
+/* Si se llega con el teclado al ticket tapado, vuelve al frente. */
+.historia-escena[data-en="2"] .malala-ticket:has(:focus-visible) {
+  z-index: 2;
+}
+
+@media (max-width: 639px) {
+  .escena-hotel,
+  .escena-malala {
+    height: 100%;
   }
 
-  .case-featured-stat {
-    padding-right: var(--s6);
+  .historia .marco {
+    height: 100%;
   }
 
-  .case-featured-body {
-    margin-top: 0;
-    padding-top: 0;
-    padding-left: var(--s6);
-    border-top: 0;
-    border-left: 1px solid var(--line);
+  .historia .captura-doble {
+    aspect-ratio: auto;
+    height: 100%;
+    object-position: 0 82%;
   }
 
-  .case-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .historia .capa-limpieza .captura-doble {
+    object-position: 0 9%;
   }
 
-  .case-grid > li:last-child:nth-child(odd) {
-    grid-column: auto;
+  .historia .entra-liquidacion .captura-doble {
+    object-position: 0 62%;
   }
 
-  .case-cta {
-    justify-content: center;
+  /* La pantalla de atrás ya es la del teléfono. */
+  .entra-celular {
+    display: none;
+  }
+
+  .entra-chat {
+    inset: 0;
+    width: min(84%, 290px);
+    margin-inline: auto;
+  }
+
+  .entra-liquidacion {
+    inset: 0;
   }
 }
 
-/* ── Proceso: 03 Cómo trabajamos ──────────────────────────── */
+@media (min-width: 640px) {
+  .entra-celular {
+    right: 2%;
+    bottom: -7%;
+    width: clamp(170px, 30%, 244px);
+  }
 
-.process-head .section-head {
+  .entra-chat {
+    right: 4%;
+    bottom: -5%;
+    width: clamp(220px, 44%, 350px);
+  }
+
+  .historia-escena[data-en="1"] .escena-hotel > .marco,
+  .historia-escena[data-en="2"] .escena-hotel > .marco {
+    transform: translateX(-3%) scale(0.95);
+  }
+
+  .escena-malala {
+    height: 100%;
+  }
+
+  .malala-ticket {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, 560px);
+    transform: translate(-50%, -50%);
+  }
+
+  .historia-escena[data-en="2"] .malala-ticket {
+    transform: translate(-50%, -92%) scale(0.94);
+  }
+
+  .historia-escena[data-en="2"] .malala-ticket:has(:focus-visible) {
+    transform: translate(-50%, -50%);
+  }
+
+  .entra-liquidacion {
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  /* El menú de Malala es un poco más ancho. */
+  .entra-liquidacion .sin-menu {
+    aspect-ratio: 1.28;
+    max-width: min(820px, calc((var(--alto) - 120px) * 1.28));
+  }
+
+  .entra-liquidacion .sin-menu img {
+    width: 125%;
+    margin-left: -25%;
+  }
+}
+
+/* Texto y escena lado a lado. La misma condición está en historia.tsx. */
+@media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) and (min-height: 480px) {
+  .historia {
+    --alto: calc(100svh - var(--header-h));
+
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  }
+
+  .historia-escena {
+    order: 0;
+    padding: 24px clamp(28px, 4vw, 64px) 56px;
+  }
+
+  .historia-escena > figcaption {
+    right: clamp(28px, 4vw, 64px);
+    bottom: 20px;
+    left: clamp(28px, 4vw, 64px);
+  }
+
+  .historia-texto {
+    padding-right: clamp(32px, 4.5vw, 80px);
+    padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+
+  /* El hotel va espejado. */
+  .historia-hotel-mediterraneo {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  }
+
+  .historia-hotel-mediterraneo .historia-escena {
+    order: -1;
+  }
+
+  .historia-hotel-mediterraneo .historia-texto {
+    padding-right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    padding-left: clamp(32px, 4.5vw, 80px);
+  }
+
+  .historia-paso {
+    min-height: 46svh;
+  }
+
+  .historia-paso:first-child,
+  .historia-paso:last-child {
+    min-height: 71svh;
+  }
+}
+
+/* Entre teléfono y tablet: la captura de celular no se estira a lo ancho,
+   porque recortada así no se entiende. */
+@media (min-width: 460px) and (max-width: 639px) {
+  .escena-hotel,
+  .escena-malala {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+}
+
+/* Teléfono bajo: la escena se achica para dejarle lugar al texto. */
+@media (max-width: 767px) and (min-height: 480px) and (max-height: 739px) {
+  .historia {
+    --alto: 320px;
+  }
+
+  .historia-escena > :not(.agua, figcaption) {
+    zoom: 0.78;
+  }
+}
+
+/* Teléfono acostado: no hay alto para fijar nada. */
+@media (max-height: 479px) {
+  .historia-escena {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* Visor de pantallas con pestañas */
+.visor-tabs {
+  display: flex;
+  gap: var(--s5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.visor-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.visor-tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--sobre, var(--white));
+  cursor: pointer;
+}
+
+.visor-tabs button[aria-selected="true"] {
+  border-bottom-color: currentColor;
+  font-weight: 700;
+}
+
+.visor-tabs button:focus-visible {
+  outline-color: var(--sobre, var(--white));
+  outline-offset: -2px;
+}
+
+.visor-texto {
+  max-width: 62ch;
+  margin-block: var(--s4) var(--s5);
+  color: var(--sobre, var(--white));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .visor-tabs button:hover {
+    border-bottom-color: currentColor;
+  }
+}
+
+/* ── Demostraciones ───────────────────────────────────────── */
+
+.demo-reserva {
+  display: grid;
+  gap: 10px;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.demo-tel-marco {
+  position: relative;
+  overflow: hidden;
+  border: 7px solid #0b0b0b;
+  border-radius: 30px;
+  background: #e0dfdb;
+}
+
+/* Aviso que llega al teléfono. Mismo título y texto que manda el sistema. */
+.demo-push {
+  position: absolute;
+  inset: 6px 6px auto;
+  z-index: 1;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: #1f1b18;
+  color: var(--white);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  visibility: hidden;
+  transform: translateY(-130%);
+  transition:
+    transform 600ms var(--ease) 250ms,
+    visibility 0s 850ms;
+}
+
+.demo-push b {
   display: block;
 }
 
-.process-head .section-head > .label {
-  margin-bottom: var(--s4);
-  padding-top: 0;
+.demo-push[data-visible="true"] {
+  visibility: visible;
+  transform: none;
+  transition-delay: 250ms, 0s;
 }
 
-.process-steps li {
+/* El aviso empuja la lista para no taparla. */
+.demo-tel-marco[data-aviso="true"] .demo-tel-fecha {
+  padding-top: 36px;
+}
+
+.demo-tel-fecha {
+  transition: padding-top 600ms var(--ease) 250ms;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 12px 16px 4px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.demo-tel-fecha span {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+.demo-tel-marco ul {
   display: grid;
-  grid-template-columns: 3rem 1fr;
-  column-gap: var(--s4);
-  padding-block: var(--s5);
-  border-top: 1px solid var(--line);
+  gap: 5px;
+  padding: 6px 6px 10px;
 }
 
-.process-steps li:last-child {
-  border-bottom: 1px solid var(--line);
+.demo-tel-marco li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 3px 5px 3px 12px;
+  border: 1px solid #d2cfc8;
+  border-radius: 16px;
+  background: var(--white);
+  transition:
+    background-color 400ms var(--ease),
+    border-color 400ms var(--ease);
 }
 
-.step-num {
-  grid-row: 1 / span 2;
-  font-size: var(--fs-stat);
-  font-weight: 300;
-  line-height: 1;
-  color: var(--ink-3);
+.demo-tel-marco li[data-estado="reservada"] {
+  border-color: #3f6b4a;
+  background: #dcecdf;
+}
+
+.demo-tel-marco li[data-estado="avisada"] {
+  border-color: #8a6d2f;
+  background: #fbf3df;
+}
+
+.demo-hora {
+  font-weight: 700;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-.process-steps h3,
-.process-steps p {
-  grid-column: 2;
+.demo-detalle b,
+.demo-detalle small {
+  display: block;
+  line-height: 1.3;
 }
 
-.process-steps p {
-  max-width: 48ch;
-  margin-top: var(--s2);
+.demo-detalle b {
+  font-size: 0.875rem;
+  color: var(--ink);
 }
 
-.capabilities-block {
-  margin-top: var(--s8);
+.demo-detalle small {
+  font-size: 0.8125rem;
+  color: #55504a;
 }
 
-.capabilities {
-  display: grid;
-  row-gap: var(--s5);
-  column-gap: var(--col-gap);
-}
-
-.capabilities li {
-  padding-top: var(--s4);
-  border-top: 1px solid var(--line);
-}
-
-.capabilities h3 {
-  font-size: 1.125rem;
+.demo-tel-marco button {
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #7a6657;
+  border-radius: 22px;
+  background: #7a6657;
+  color: var(--white);
+  font-size: 0.875rem;
   font-weight: 500;
+  cursor: pointer;
 }
 
-.capabilities p {
-  margin-top: var(--s2);
+.demo-tel-marco button[data-tipo="espera"] {
+  border-color: #e7d3a8;
+  background: #f1e4c8;
+  color: #5c4214;
+}
+
+.demo-tel-marco button[data-tipo="cancelar"] {
+  background: var(--white);
+  color: #5a493d;
+}
+
+.demo-agenda-titulo {
+  display: none;
+}
+
+.demo-agenda ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.demo-agenda li {
+  padding: 7px 10px 8px;
+  border: 1px solid #b9d0bd;
+  border-radius: 12px;
+  background: #eef5ef;
+  transition:
+    transform 600ms var(--ease),
+    border-color 600ms var(--ease);
+}
+
+/* La clase que acaba de cambiar se adelanta. */
+.demo-agenda li[data-cambio="true"] {
+  border-color: #27422e;
+  transform: scale(1.05);
+}
+
+.demo-agenda p {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #27422e;
+}
+
+.demo-llena {
+  display: none;
+  float: right;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #f3dcd8;
+  color: #8a2a20;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.demo-barra {
+  overflow: hidden;
+  height: 5px;
+  margin-block: 6px 4px;
+  border-radius: 3px;
+  background: #cfdfd2;
+}
+
+.demo-barra span {
+  display: block;
+  height: 100%;
+  background: #5f8f69;
+  transform-origin: left;
+  transition:
+    transform 700ms var(--ease),
+    background-color 700ms var(--ease);
+}
+
+.demo-barra span[data-llena] {
+  background: #b04437;
+}
+
+/* Responde al ancho de la escena, no al de la ventana. Angosta, entran tres
+   clases. */
+@container (max-width: 559px) {
+  .demo-reserva li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@container (min-width: 560px) {
+  .demo-reserva {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(20px, 3vw, 40px);
+    align-items: center;
+    max-width: 660px;
+  }
+
+  .demo-agenda-titulo {
+    display: block;
+    margin-bottom: var(--s3);
+    font-weight: 500;
+  }
+
+  .demo-agenda .demo-agenda-titulo {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .demo-agenda ul {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+  }
+
+  .demo-agenda li {
+    padding: 10px 12px;
+  }
+
+  .demo-agenda p {
+    font-size: 0.875rem;
+  }
+
+  .demo-llena {
+    display: block;
+  }
+}
+
+/* Ventana baja: una clase menos. */
+@media (max-height: 719px) {
+  .demo-reserva li:nth-child(5) {
+    display: none;
+  }
+}
+
+/* Con alto de sobra, el teléfono tiene proporción de teléfono. */
+@media (min-width: 1024px) and (min-height: 720px) {
+  .demo-tel-marco ul {
+    gap: var(--s2);
+  }
+
+  .demo-tel-marco li {
+    padding-block: 10px;
+  }
+
+  .demo-tel-fecha {
+    padding-block: 20px 10px;
+  }
+
+  .demo-tel-marco[data-aviso="true"] .demo-tel-fecha {
+    padding-top: 34px;
+  }
+}
+
+.demo-reparto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px clamp(10px, 2vw, 24px);
+  padding: clamp(14px, 2.4vw, 28px);
+  background: #f6f5f3;
+}
+
+.demo-reparto fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.demo-reparto legend {
+  margin-bottom: var(--s2);
+  padding: 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.demo-reparto label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+}
+
+.demo-reparto label + label {
+  margin-top: var(--s1);
+}
+
+.demo-reparto input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.demo-reparto label span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  min-height: 44px;
+  padding: 0 12px;
+  line-height: 1.2;
+  border: 1px solid #cbc5bd;
+  background: var(--white);
+  color: var(--ink);
   font-size: 0.9375rem;
 }
 
-@media (min-width: 640px) {
-  .capabilities {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.demo-reparto label small {
+  font-size: 0.875rem;
+  color: #55504a;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-reparto input:checked + span {
+  border-color: #5d4a3b;
+  background: #5d4a3b;
+  color: var(--white);
+}
+
+.demo-reparto input:checked + span small {
+  color: var(--white);
+}
+
+.demo-reparto input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.demo-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  color: var(--ink);
+}
+
+.demo-total b {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-reparto-barra {
+  overflow: hidden;
+  height: 12px;
+  margin-block: var(--s3);
+  background: #cfc6bb;
+}
+
+.demo-reparto-barra span {
+  display: block;
+  height: 100%;
+  background: #5d4a3b;
+  transform-origin: left;
+  transition: transform 500ms var(--ease);
+}
+
+.demo-ticket dl {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+
+.demo-ticket dl > div:last-child {
+  text-align: right;
+}
+
+.demo-ticket dt {
+  font-size: var(--fs-small);
+}
+
+.demo-ticket dd {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-ticket {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid #cbc5bd;
+}
+
+@container (max-width: 479px) {
+  .demo-reparto legend {
+    margin-bottom: 4px;
+    font-size: 0.9375rem;
+  }
+
+  .demo-reparto label span {
+    font-size: 0.875rem;
+  }
+
+  .demo-reparto fieldset:first-child label span {
+    display: grid;
+    align-content: center;
+    gap: 0;
+  }
+
+  .demo-reparto label small {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Soluciones ───────────────────────────────────────────── */
+
+.solucion {
+  position: relative;
+  display: grid;
+  gap: var(--s3) var(--col-gap);
+  padding-block: var(--s5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.solucion > h3 {
+  max-width: 16ch;
+  font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.375rem);
+  line-height: 1.15;
+  letter-spacing: var(--tr-head);
+}
+
+.solucion > p {
+  max-width: 40ch;
+}
+
+.solucion-pruebas {
+  font-size: 0.9375rem;
+}
+
+.solucion-pruebas li {
+  padding-block: 5px;
+  line-height: 1.45;
+}
+
+.solucion-pruebas b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.solucion-pruebas a {
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .solucion-pruebas a:hover {
+    text-decoration-thickness: 2px;
   }
 }
 
 @media (min-width: 1024px) {
-  .process-layout {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--col-gap);
+  .solucion {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);
   }
+}
 
-  /* Sticky: requiere overflow-x: clip en html/body y ningún ancestro con
-     overflow: hidden. */
+/* ── Cómo trabajamos ───────────────────────────────────────── */
+
+.process-cta {
+  margin-bottom: var(--s7);
+}
+
+.process-steps {
+  position: relative;
+  display: grid;
+  gap: var(--s6) var(--col-gap);
+}
+
+/* El recorrido: una línea que el scroll va llenando de agua. */
+.process-steps::before,
+.process-steps::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 13px;
+  width: 2px;
+  background: var(--line);
+}
+
+.process-steps::after {
+  background: var(--agua-honda);
+  transform-origin: top;
+}
+
+.process-steps li {
+  padding-left: 52px;
+}
+
+/* El número va en una venecita. */
+.step-num {
+  position: absolute;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--agua);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.process-steps p {
+  max-width: 46ch;
+  margin-top: var(--s2);
+}
+
+.process-steps .step-ejemplo {
+  font-size: 0.9375rem;
+  color: var(--agua-honda);
+}
+
+.process-steps .step-ejemplo b {
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
   .process-head {
-    grid-column: 1 / 6;
-    position: sticky;
-    top: calc(var(--header-h) + 32px);
-    align-self: start;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s6);
+    margin-bottom: var(--head-gap);
   }
 
   .process-head .section-head {
+    display: block;
     margin-bottom: 0;
   }
 
-  /* Columna angosta: un paso más chico que el h2 general para que no se
-     parta en 6 líneas. */
-  .process-head .section-head h2 {
-    font-size: clamp(2rem, 1.2rem + 1.6vw, 2.75rem);
+  .process-cta {
+    flex: none;
+    margin-bottom: 0;
   }
 
   .process-steps {
-    grid-column: 7 / 13;
-  }
-
-  .process-steps li,
-  .process-steps li:last-child {
-    grid-template-columns: 5rem 1fr;
-    padding-block: var(--s6);
-    border-top: 1px solid var(--line-strong);
-    border-bottom: 0;
-  }
-
-  .capabilities-block {
-    margin-top: var(--s9);
-  }
-
-  .capabilities {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .capabilities li {
-    border-top-color: var(--line-strong);
+  .process-steps::before,
+  .process-steps::after {
+    top: 13px;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .process-steps::after {
+    transform-origin: left;
+  }
+
+  .process-steps li {
+    padding-left: 0;
+  }
+
+  .step-num {
+    position: relative;
+    margin-bottom: var(--s5);
   }
 }
 
 /* ── Productos ────────────────────────────────────────────── */
 
-.product-list > li + li {
-  margin-top: var(--s7);
-  padding-top: var(--s7);
-  border-top: 1px solid var(--line);
+.productos {
+  background: var(--white);
 }
 
-.product-plate {
+.producto {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 4vw, 64px) var(--gutter) 0;
+}
+
+.producto-citify {
+  --acento: #ff8a4c;
+  background: #0e0e0e;
+  color: #cfcfcf;
+}
+
+.producto-citify :is(h3, .link-arrow) {
+  color: var(--white);
+}
+
+/* Teléfono negro sobre panel negro: un filete lo despega del fondo. */
+.producto-citify .celular {
+  border-color: #2b2b2b;
+}
+
+.producto-citify .link-arrow:focus-visible {
+  outline-color: var(--white);
+}
+
+.producto-countrify {
+  --acento: #14234f;
+  background: #f3e3c5;
+  color: #3a3527;
+}
+
+.producto-countrify :is(h3, .link-arrow) {
+  color: #14234f;
+}
+
+.producto-logo {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--paper);
+  display: block;
+  width: 148px;
+  height: 52px;
+  margin-bottom: var(--s5);
 }
 
-/* Listo para cambiar el logo por una captura con un solo <Image>. */
-.product-plate-logo {
-  position: absolute;
-  inset: 28%;
+.producto-logo .contain-logo {
+  object-position: left center;
 }
 
-.product-list .label {
-  margin-top: var(--s5);
-  margin-bottom: var(--s2);
+.producto-para {
+  color: var(--acento);
+  font-weight: 500;
 }
 
-.product-list h3 {
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 400;
+.producto h3 {
+  font-size: clamp(2rem, 1.5rem + 1.9vw, 3rem);
   letter-spacing: var(--tr-head);
 }
 
-.product-text {
-  max-width: 40ch;
+.producto-texto > p:not(.producto-para) {
+  max-width: 46ch;
   margin-top: var(--s3);
 }
 
-.product-list .link-arrow {
+.producto-texto > .link-arrow {
   margin-top: var(--s3);
 }
 
-@media (min-width: 640px) {
-  .product-list {
+/* Las pantallas quedan apoyadas en el borde de abajo del panel. */
+.producto-visual {
+  position: relative;
+  overflow: hidden;
+  height: 400px;
+  margin-top: auto;
+  padding-top: var(--s6);
+}
+
+.producto-visual .marco {
+  position: absolute;
+  top: calc(var(--s6) + 40px);
+  left: 0;
+  width: 620px;
+}
+
+.producto-visual .celular {
+  position: absolute;
+  right: 0;
+  width: min(58%, 230px);
+}
+
+.productos > .nota-demo {
+  padding-bottom: var(--section-y);
+}
+
+@media (min-width: 1024px) {
+  .productos-paneles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .producto-citify {
+    padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+
+  .producto-countrify {
+    padding-right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  }
+
+  .producto-visual {
+    height: 440px;
+  }
+}
+
+/* ── Preguntas frecuentes ─────────────────────────────────── */
+
+.preguntas-lista {
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.preguntas details {
+  border-top: 1px solid var(--line-strong);
+}
+
+.preguntas summary,
+.clientes-mas summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 64px;
+  padding-block: var(--s3);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.preguntas summary::-webkit-details-marker,
+.clientes-mas summary::-webkit-details-marker {
+  display: none;
+}
+
+.preguntas summary::after,
+.clientes-mas summary::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 16px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1.5px 16px no-repeat;
+}
+
+.preguntas details[open] summary::after,
+.clientes-mas[open] summary::after {
+  background: linear-gradient(currentColor, currentColor) center / 16px 1.5px no-repeat;
+}
+
+.preguntas details p {
+  max-width: 62ch;
+  padding-bottom: var(--s5);
+}
+
+@media (min-width: 1024px) {
+  .preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     column-gap: var(--col-gap);
   }
 
-  .product-list > li + li {
+  .preguntas .section-head {
+    display: block;
+  }
+}
+
+.clientes-mas summary {
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+/* ── Página de un caso (/casos/…) ─────────────────────────── */
+
+.ficha-casa-fe {
+  --sobre: var(--ink);
+  --plano: var(--arena);
+}
+
+.ficha-hotel-mediterraneo {
+  --plano: var(--noche);
+}
+
+.ficha-malala {
+  --plano: var(--cafe);
+}
+
+.ficha-portada {
+  padding-top: var(--s5);
+}
+
+.ficha-migas {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  margin-bottom: var(--s5);
+  color: var(--ink-3);
+}
+
+.ficha-migas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.ficha h1 {
+  max-width: 24ch;
+  font-size: clamp(2.25rem, 1.3rem + 3.3vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: var(--tr-display);
+}
+
+.ficha .lead b {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* La pantalla asoma por arriba de la pileta, como en la portada. */
+.ficha-escena {
+  position: relative;
+  margin-top: var(--s7);
+  padding-bottom: var(--s5);
+}
+
+.ficha-escena::before {
+  content: "";
+  position: absolute;
+  inset: 72px 0 0;
+}
+
+.ficha-escena figure {
+  position: relative;
+}
+
+.ficha-escena figcaption {
+  max-width: 70ch;
+  margin-top: var(--s4);
+  color: var(--white);
+}
+
+.ficha-casa-fe .ficha-escena figcaption {
+  color: var(--ink);
+}
+
+.ficha-relato {
+  display: grid;
+  gap: var(--s6) var(--col-gap);
+  padding-block: var(--section-y);
+}
+
+.ficha-relato h2,
+.ficha-resultado h2 {
+  font-size: var(--fs-h3);
+  font-weight: 500;
+}
+
+.ficha-relato p {
+  max-width: 54ch;
+  margin-top: var(--s3);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+}
+
+.ficha-head {
+  margin-bottom: var(--head-gap);
+}
+
+.ficha-head h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-head);
+  letter-spacing: var(--tr-head);
+}
+
+.ficha-head p {
+  margin-top: var(--s3);
+}
+
+.recorrido {
+  display: grid;
+  gap: var(--s7) var(--col-gap);
+}
+
+.recorrido .plano {
+  overflow: hidden;
+  height: 440px;
+  padding-bottom: 0;
+}
+
+.recorrido .celular {
+  width: 100%;
+  max-width: 270px;
+  margin-inline: auto;
+}
+
+/* El aviso de este paso está en la mitad de abajo de la pantalla. */
+.recorrido li:last-child .plano {
+  display: flex;
+  align-items: flex-end;
+  padding-top: 0;
+  padding-bottom: clamp(16px, 3.4vw, 48px);
+}
+
+.recorrido h3 {
+  margin-top: var(--s4);
+}
+
+.recorrido li > p {
+  max-width: 40ch;
+  margin-top: var(--s2);
+}
+
+.ficha-funciones {
+  display: grid;
+  gap: var(--s6) var(--col-gap);
+}
+
+.ficha-funciones h3 {
+  padding-bottom: var(--s3);
+  font-weight: 500;
+}
+
+.ficha-funciones li {
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+
+.ficha-resultado {
+  margin-top: var(--s8);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.ficha-resultado p {
+  max-width: 54ch;
+  margin-top: var(--s3);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.ficha-resultado b {
+  font-size: 1.5em;
+  letter-spacing: -0.02em;
+}
+
+.ficha-instagram {
+  margin-top: var(--s6);
+}
+
+@media (min-width: 640px) {
+  .ficha-funciones {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ficha-relato {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recorrido {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .recorrido .plano {
+    height: 540px;
+  }
+
+  .ficha-resultado {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--col-gap);
+    align-items: baseline;
+  }
+
+  .ficha-resultado p {
     margin-top: 0;
-    padding-top: 0;
-    border-top: 0;
   }
 }
 
@@ -3306,6 +4309,168 @@ button.link-arrow:disabled {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
+  }
+}
+
+/* ── Movimiento con el scroll ─────────────────────────────── */
+
+/* Sin JavaScript y sin bloquear nada: donde el navegador no lo soporta, las
+   piezas quedan quietas en su lugar final. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Al cargar, las pantallas emergen de la pileta. Usa translate para no
+     pisar el transform que mueve el scroll. */
+  .pieza {
+    animation: emerger 1000ms var(--ease) backwards;
+  }
+
+  .pieza-celular {
+    animation-delay: 120ms;
+  }
+
+  .pieza-chat {
+    animation-delay: 260ms;
+  }
+
+  @keyframes emerger {
+    from {
+      translate: 0 var(--hondo, 48px);
+    }
+  }
+
+  .pieza-celular {
+    --hondo: 120px;
+  }
+
+  .pieza-chat {
+    --hondo: 180px;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Cada pieza de la portada flota a distinta profundidad. */
+    .pieza > :first-child {
+      animation: flotar linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .pieza-panel {
+      --sube: 26px;
+    }
+
+    .pieza-celular {
+      --sube: -54px;
+    }
+
+    .pieza-chat {
+      --sube: -96px;
+    }
+
+    @keyframes flotar {
+      to {
+        transform: translateY(var(--sube, 0));
+      }
+    }
+
+    /* El pie no acompaña a la pieza: se va antes de que se separen. */
+    .pieza figcaption {
+      animation: irse linear both;
+      animation-timeline: scroll(root);
+      animation-range: 120px 340px;
+    }
+
+    @keyframes irse {
+      to {
+        opacity: 0;
+      }
+    }
+
+    /* Filete de agua que se completa al leer cada solución. */
+    .solucion::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--agua-honda);
+      transform-origin: left;
+      animation: llenar-x linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+
+    .process-steps {
+      view-timeline: --proceso block;
+    }
+
+    .process-steps::after {
+      animation: llenar-y linear both;
+      animation-timeline: --proceso;
+      animation-range: entry 30% exit 10%;
+    }
+
+    @keyframes llenar-x {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    @keyframes llenar-y {
+      from {
+        transform: scaleY(0);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .process-steps::after {
+        animation-name: llenar-x;
+        animation-range: entry 60% cover 62%;
+      }
+    }
+
+    /* El teléfono del vecino sube sobre el panel de la administración. */
+    .producto-visual {
+      view-timeline: --producto block;
+    }
+
+    .producto-visual .celular {
+      animation: subir linear both;
+      animation-timeline: --producto;
+      animation-range: entry 0% cover 48%;
+    }
+
+    .producto-visual .marco {
+      animation: correr linear both;
+      animation-timeline: --producto;
+      animation-range: entry 0% cover 60%;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(70%);
+      }
+    }
+
+    @keyframes correr {
+      from {
+        transform: translateX(14%);
+      }
+    }
+
+    .contact-seal {
+      animation: girar linear both;
+      animation-timeline: view();
+    }
+
+    @keyframes girar {
+      from {
+        rotate: -50deg;
+      }
+
+      to {
+        rotate: 20deg;
+      }
+    }
   }
 }
 

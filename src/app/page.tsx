@@ -1,9 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { Agua } from "@/components/agua";
 import { CaseLogo } from "@/components/case-logo";
+import { Celular } from "@/components/celular";
 import { ContactModal } from "@/components/contact-modal";
 import { ContactTrigger } from "@/components/contact-trigger";
-import { HeroLottie } from "@/components/hero-lottie";
+import { HistoriaCasaFe, HistoriaHotel, HistoriaMalala } from "@/components/historia";
 import { Icon } from "@/components/icon";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { OptionalLink } from "@/components/optional-link";
@@ -12,23 +15,33 @@ import { SectionHead } from "@/components/section-head";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { brandAssets } from "@/data/brand-assets";
+import { getCaso, type Caso } from "@/data/casos";
 import {
-  amenityPoints,
-  capabilities,
   caseStudies,
-  ctaLinks,
+  faqs,
   featuredProducts,
-  heroMetrics,
   instagramUrl,
-  processSteps
+  processSteps,
+  solutions
 } from "@/data/site-content";
 
-const stagger = (index: number) => Math.min(index, 3) * 60;
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer }
+  }))
+};
+
+/** Solo lo que necesita la historia: el resto del caso no viaja al navegador. */
+function datosHistoria(slug: Caso["slug"]) {
+  const { nombre, rubro, titular, historia } = getCaso(slug)!;
+  return { slug, nombre, rubro, titular, historia };
+}
 
 export default function Home() {
-  const featuredCase = caseStudies.find((caseStudy) => caseStudy.featured);
-  const gridCases = caseStudies.filter((caseStudy) => caseStudy !== featuredCase);
-
   return (
     <>
       <a className="skip-link" href="#contenido">
@@ -39,258 +52,284 @@ export default function Home() {
       <ContactModal />
 
       <main id="contenido">
-        {/* ── Hero ─────────────────────────────────────────── */}
-        <section className="hero section" id="top" aria-labelledby="hero-title">
-          <div className="container">
-            <div className="hero-grid">
-              <Reveal className="hero-copy">
-                <p className="label">Software a medida · Tucumán, Argentina</p>
-                <h1 id="hero-title">
-                  Construimos lo que a tu negocio todavía le <strong>falta.</strong>
-                </h1>
-                <p className="lead hero-lead">
-                  Desarrollamos el software que ordena tu operación y que tus clientes notan:
-                  turnos, stock, ventas y cobros en un solo sistema.
-                </p>
-
-                <div className="hero-actions">
-                  <ContactTrigger className="button button-primary" variant="amenity">
-                    {ctaLinks.primary.label}
-                    <Icon name="arrow" />
-                  </ContactTrigger>
-                  <OptionalLink
-                    className="button button-secondary hero-secondary"
-                    href={ctaLinks.secondary.href}
-                  >
-                    {ctaLinks.secondary.label}
-                    <Icon name="arrow" className="hero-secondary-icon" />
-                  </OptionalLink>
-                </div>
-
-                <p className="hero-trust">
-                  Ya trabajan con su sistema: Hotel Mediterráneo, Casa&nbsp;Fe, Malala y{" "}
-                  {caseStudies.length - 3} negocios más.
-                </p>
-              </Reveal>
-
-              <Reveal className="hero-visual" delay={120}>
-                <figure className="hero-frame">
-                  <HeroLottie label="Documentos en papel convirtiéndose en registros digitales" />
-                  <figcaption>De papeles y planillas a un sistema propio.</figcaption>
-                </figure>
-              </Reveal>
+        {/* ── Portada ──────────────────────────────────────── */}
+        <section className="portada" id="top" aria-labelledby="hero-title">
+          <div className="container portada-texto">
+            <h1 id="hero-title">
+              Software a medida para la forma en que <strong>trabaja tu negocio.</strong>
+            </h1>
+            <div className="portada-lado">
+              <p className="lead">
+                Hacemos sistemas de gestión, aplicaciones y automatizaciones con IA para negocios y
+                empresas. Los de acá abajo ya están funcionando.
+              </p>
+              <div className="hero-actions">
+                <ContactTrigger className="button button-primary" variant="amenity">
+                  Contanos tu proyecto
+                  <Icon name="arrow" />
+                </ContactTrigger>
+                <a className="button button-secondary" href="#proyectos">
+                  Explorar proyectos
+                </a>
+              </div>
             </div>
+          </div>
 
-            <Reveal as="dl" className="stats" delay={200}>
-              {heroMetrics.map((metric) => (
-                <div key={metric.label}>
-                  <dt>{metric.value}</dt>
-                  <dd>{metric.label}</dd>
+          <div className="pileta">
+            <Agua />
+            <div className="container pileta-escena">
+              <figure className="pieza pieza-panel">
+                <div className="marco">
+                  <Image
+                    src="/assets/casos/hotel-reservas.webp"
+                    alt="Calendario de reservas del hotel: una fila por habitación y una barra de color por reserva."
+                    width={1920}
+                    height={1200}
+                    sizes="(min-width: 1280px) 900px, (min-width: 640px) 76vw, 1px"
+                    priority
+                  />
                 </div>
+                <figcaption>Reservas de un hotel</figcaption>
+              </figure>
+
+              <figure className="pieza pieza-celular">
+                <Celular
+                  src="/assets/casos/casafe-cel-reservar.webp"
+                  alt="Reserva de una clase de pilates desde el celular, con los lugares libres de cada horario."
+                  sizes="(min-width: 1024px) 270px, (min-width: 640px) 30vw, 56vw"
+                  priority
+                />
+                <figcaption>Una alumna reserva su clase</figcaption>
+              </figure>
+
+              <figure className="pieza pieza-chat">
+                <div className="marco">
+                  <Image
+                    src="/assets/casos/hotel-atlas-panel.webp"
+                    alt="Conversación con el asistente del hotel: preguntan por una habitación doble y responde con las que están libres."
+                    width={752}
+                    height={1036}
+                    sizes="(min-width: 1024px) 290px, 52vw"
+                    priority
+                  />
+                </div>
+                <figcaption>El asistente busca disponibilidad</figcaption>
+              </figure>
+            </div>
+          </div>
+          <p className="container nota-demo">
+            Pantallas de Hotel Mediterráneo y Casa&nbsp;Fe, con datos de ejemplo.
+          </p>
+        </section>
+
+        {/* ── Clientes ─────────────────────────────────────── */}
+        <section className="clientes" aria-labelledby="clientes-title">
+          <div className="container">
+            <h2 id="clientes-title">Trabajamos con</h2>
+            <ul className="clientes-logos">
+              {caseStudies.map((proyecto) => (
+                <li key={proyecto.name}>
+                  <span className="clientes-logo">
+                    <span className="sr-only">{proyecto.name}, </span>
+                    <CaseLogo caseStudy={proyecto} sizes="130px" />
+                  </span>
+                  <span className="clientes-rubro">{proyecto.category}</span>
+                </li>
               ))}
-            </Reveal>
+            </ul>
+            <details className="clientes-mas">
+              <summary>Qué hicimos para cada uno</summary>
+              <ul>
+                {caseStudies.map((proyecto) => (
+                  <li key={proyecto.name}>
+                    <h3>
+                      {proyecto.name} <span>{proyecto.category}</span>
+                    </h3>
+                    <p>{proyecto.result}</p>
+                    {proyecto.slug ? (
+                      <Link className="link-arrow" href={`/casos/${proyecto.slug}`}>
+                        Ver el caso<span className="sr-only"> de {proyecto.name}</span>
+                        <Icon name="arrow" />
+                      </Link>
+                    ) : proyecto.link ? (
+                      <OptionalLink className="link-arrow" href={proyecto.link}>
+                        Instagram<span className="sr-only">: publicación de {proyecto.name}</span>
+                        <Icon name="arrow-up-right" />
+                      </OptionalLink>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </section>
 
-        {/* ── 01 Qué es un amenity digital ─────────────────── */}
-        <section className="section" id="amenity-digital" aria-labelledby="amenity-title">
+        {/* ── Proyectos ────────────────────────────────────── */}
+        <section className="proyectos band-white" id="proyectos" aria-labelledby="proyectos-title">
+          {/* Enlace viejo: /#casos circula en publicaciones. */}
+          <span id="casos" className="ancla" />
+          <div className="container proyectos-head">
+            <SectionHead
+              titleId="proyectos-title"
+              title={
+                <>
+                  Tres negocios, <strong>tres sistemas distintos.</strong>
+                </>
+              }
+            />
+          </div>
+          <HistoriaCasaFe caso={datosHistoria("casa-fe")} />
+          <HistoriaHotel caso={datosHistoria("hotel-mediterraneo")} />
+          <HistoriaMalala caso={datosHistoria("malala")} />
+        </section>
+
+        {/* ── Soluciones ───────────────────────────────────── */}
+        <section className="section" id="soluciones" aria-labelledby="soluciones-title">
+          <span id="amenity-digital" className="ancla" />
           <div className="container">
-            <Reveal>
+            <SectionHead
+              titleId="soluciones-title"
+              title={
+                <>
+                  Qué podemos <strong>construir con vos.</strong>
+                </>
+              }
+              lead="Un amenity es ese detalle que hace mejor a un lugar. Nosotros lo hacemos en digital."
+            />
+
+            <ul className="soluciones">
+              {solutions.map((solution) => (
+                <li key={solution.id} className="solucion">
+                  <h3>{solution.title}</h3>
+                  <p>{solution.description}</p>
+                  <ul className="solucion-pruebas" aria-label="Proyectos donde lo hicimos">
+                    {solution.proofs.map((proof) => (
+                      <li key={proof.label}>
+                        {proof.href ? <Link href={proof.href}>{proof.label}</Link> : <b>{proof.label}</b>}
+                        : {proof.text}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* ── Cómo trabajamos ──────────────────────────────── */}
+        <section
+          className="section band-white"
+          id="como-trabajamos"
+          aria-labelledby="proceso-title"
+        >
+          <div className="container">
+            <div className="process-head">
               <SectionHead
-                num="01"
-                label="Qué es un amenity digital"
-                titleId="amenity-title"
+                titleId="proceso-title"
                 title={
                   <>
-                    Una herramienta propia que mejora la experiencia y{" "}
-                    <strong>ordena la operación.</strong>
+                    Primero entendemos el negocio. <strong>Después escribimos código.</strong>
                   </>
                 }
-                lead="Como ese detalle que hace mejor a un lugar, pero en digital. Si hoy tu negocio vive entre planillas, WhatsApp y cuadernos, lo pasamos a un sistema hecho a tu medida."
               />
-            </Reveal>
+              <ContactTrigger className="button button-primary process-cta" variant="charla">
+                Empezar con una charla
+                <Icon name="arrow" />
+              </ContactTrigger>
+            </div>
 
-            <ol className="points">
-              {amenityPoints.map((point, index) => (
-                <Reveal as="li" key={point.title} delay={stagger(index)}>
-                  <span className="point-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
+            <ol className="process-steps">
+              {processSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="step-num" aria-hidden="true">
+                    {index + 1}
                   </span>
-                  <h3>{point.title}</h3>
-                  <p>{point.description}</p>
-                </Reveal>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                  <p className="step-ejemplo">
+                    <b>En Casa Fe.</b> {step.example}
+                  </p>
+                </li>
               ))}
             </ol>
           </div>
         </section>
 
-        {/* ── 02 Casos ─────────────────────────────────────── */}
-        <section className="section band-white" id="casos" aria-labelledby="casos-title">
-          <div className="container">
+        {/* ── Productos propios ────────────────────────────── */}
+        <section className="productos" id="productos" aria-labelledby="productos-title">
+          <div className="container productos-head">
             <Reveal>
               <SectionHead
-                num="02"
-                label="Casos"
-                titleId="casos-title"
-                title={
-                  <>
-                    Negocios que <strong>ya tienen el suyo.</strong>
-                  </>
-                }
-                lead={`${caseStudies.length} negocios que ya trabajan con un sistema hecho a su medida.`}
-              />
-            </Reveal>
-
-            {featuredCase?.featured ? (
-              <Reveal as="article" className="case-featured">
-                <div className="case-featured-stat">
-                  <p className="stat-value">{featuredCase.featured.stat}</p>
-                  <p className="stat-label">{featuredCase.featured.statLabel}</p>
-                </div>
-                <div className="case-featured-body">
-                  {/* Con wordmark de texto no mostramos logo: repetiría el h3. Vuelve
-                      solo cuando haya archivo de logo. */}
-                  {featuredCase.logo ? (
-                    <div className="case-logo-box">
-                      <CaseLogo caseStudy={featuredCase} sizes="140px" />
-                    </div>
-                  ) : null}
-                  <p className="case-category">{featuredCase.category}</p>
-                  <h3>{featuredCase.name}</h3>
-                  <p className="case-featured-text">{featuredCase.featured.body}</p>
-                  {featuredCase.link ? (
-                    <OptionalLink className="link-arrow" href={featuredCase.link}>
-                      Ver el caso en Instagram
-                      <Icon name="arrow-up-right" />
-                    </OptionalLink>
-                  ) : null}
-                </div>
-              </Reveal>
-            ) : null}
-
-            <ul className="case-grid">
-              {gridCases.map((caseStudy, index) => (
-                <li key={caseStudy.name}>
-                  <Reveal as="article" className="case-cell" delay={stagger(index)}>
-                    <div className={`case-logo-box${caseStudy.logo ? "" : " is-wordmark"}`}>
-                      <CaseLogo caseStudy={caseStudy} />
-                    </div>
-                    <p className="case-category">{caseStudy.category}</p>
-                    <h3>{caseStudy.name}</h3>
-                    <p className="case-result">{caseStudy.result}</p>
-                    {caseStudy.link ? (
-                      <OptionalLink className="link-arrow" href={caseStudy.link}>
-                        Ver caso<span className="sr-only"> de {caseStudy.name}</span>
-                        <Icon name="arrow-up-right" />
-                      </OptionalLink>
-                    ) : null}
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-
-            <div className="case-cta">
-              <p>¿Tu negocio puede ser el próximo?</p>
-              <ContactTrigger className="button button-primary" variant="amenity">
-                Contanos tu proyecto
-                <Icon name="arrow" />
-              </ContactTrigger>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 03 Cómo trabajamos ───────────────────────────── */}
-        <section className="section" id="como-trabajamos" aria-labelledby="proceso-title">
-          <div className="container">
-            <div className="process-layout">
-              <div className="process-head">
-                <Reveal>
-                  <SectionHead
-                    num="03"
-                    label="Cómo trabajamos"
-                    titleId="proceso-title"
-                    title={
-                      <>
-                        Primero entendemos el negocio. <strong>Después escribimos código.</strong>
-                      </>
-                    }
-                    lead="Reemplazamos planillas, WhatsApp y cuadernos por un sistema que entiende cómo trabajás."
-                  />
-                </Reveal>
-              </div>
-
-              <ol className="process-steps">
-                {processSteps.map((step, index) => (
-                  <Reveal as="li" key={step.title} delay={stagger(index)}>
-                    <span className="step-num" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </Reveal>
-                ))}
-              </ol>
-            </div>
-
-            <div className="capabilities-block">
-              <p className="label">En todo lo que hacemos</p>
-              <ul className="capabilities">
-                {capabilities.map((capability, index) => (
-                  <Reveal as="li" key={capability.title} delay={stagger(index)}>
-                    <h3>{capability.title}</h3>
-                    <p>{capability.description}</p>
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 04 Productos propios ─────────────────────────── */}
-        <section className="section band-white" id="productos" aria-labelledby="productos-title">
-          <div className="container">
-            <Reveal>
-              <SectionHead
-                num="04"
-                label="Productos propios"
                 titleId="productos-title"
                 title={
                   <>
-                    Dos plataformas que <strong>ya están funcionando.</strong>
+                    También hacemos <strong>productos propios.</strong>
                   </>
                 }
-                lead="Además de sistemas a medida, desarrollamos y operamos los nuestros."
+                lead="Citify y Countrify son dos apps para vecinos que diseñamos, desarrollamos y mantenemos nosotros."
               />
             </Reveal>
+          </div>
 
-            <ul className="product-list">
-              {featuredProducts.map((product, index) => (
-                <Reveal as="li" key={product.name} delay={stagger(index)}>
-                  <div className="product-plate">
-                    <span className="product-plate-logo">
-                      <Image
-                        src={product.logo}
-                        alt={product.alt}
-                        fill
-                        sizes="(min-width: 1024px) 240px, 40vw"
-                        className="contain-logo"
-                      />
-                    </span>
-                  </div>
-                  <p className="label">{product.eyebrow}</p>
+          <div className="productos-paneles">
+            {featuredProducts.map((product) => (
+              <article key={product.name} className={`producto producto-${product.name.toLowerCase()}`}>
+                <div className="producto-texto">
+                  <span className="producto-logo">
+                    <Image
+                      src={product.logo}
+                      alt={product.alt}
+                      fill
+                      sizes="160px"
+                      className="contain-logo"
+                    />
+                  </span>
+                  <p className="producto-para">{product.eyebrow}</p>
                   <h3>{product.name}</h3>
-                  <p className="product-text">{product.description}</p>
+                  <p>{product.description}</p>
                   <OptionalLink className="link-arrow" href={product.cta.href}>
                     {product.cta.label}
                     <Icon name="arrow-up-right" />
                   </OptionalLink>
-                </Reveal>
+                </div>
+                <div className="producto-visual">
+                  <div className="marco">
+                    <Image
+                      src={product.screen.src}
+                      alt={product.screen.alt}
+                      width={1920}
+                      height={1200}
+                      sizes="(min-width: 1024px) 620px, 100vw"
+                    />
+                  </div>
+                  <Celular src={product.phone.src} alt={product.phone.alt} sizes="240px" />
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="container nota-demo">
+            Pantallas de Citify y Countrify, con vecinos y comercios de ejemplo.
+          </p>
+        </section>
+
+        {/* ── Preguntas frecuentes ─────────────────────────── */}
+        <section className="section" id="preguntas" aria-labelledby="preguntas-title">
+          <div className="container preguntas">
+            <Reveal>
+              <SectionHead titleId="preguntas-title" title="Preguntas frecuentes" />
+            </Reveal>
+            <div className="preguntas-lista">
+              {faqs.map((faq) => (
+                <details key={faq.question} name="preguntas">
+                  <summary>{faq.question}</summary>
+                  <p>{faq.answer}</p>
+                </details>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
-        {/* ── Empecemos ────────────────────────────────────── */}
+        {/* ── Contacto ─────────────────────────────────────── */}
         <section
           className="section contact on-dark"
           id="contacto"
@@ -299,22 +338,23 @@ export default function Home() {
           <Image
             className="contact-seal"
             src={brandAssets.sealSilver.src}
-            alt={brandAssets.sealSilver.alt}
+            alt=""
             width={699}
             height={699}
-            aria-hidden="true"
           />
           <div className="container contact-grid">
             <Reveal className="contact-main">
-              <p className="label">Empecemos</p>
               <h2 id="contacto-title">
-                Tu próximo diferencial puede ser un <strong>sistema propio.</strong>
+                Contanos qué te <strong>complica el día.</strong>
               </h2>
-              <p className="lead">Contanos qué necesitás y te decimos por dónde empezar.</p>
+              <p className="lead">
+                Dejanos tus datos y dos líneas sobre tu negocio. Te respondemos para coordinar una
+                primera charla.
+              </p>
 
               <div className="contact-actions">
-                <ContactTrigger className="button button-invert" variant="charla">
-                  Coordinar una charla
+                <ContactTrigger className="button button-invert" variant="amenity">
+                  Contanos tu proyecto
                   <Icon name="arrow" />
                 </ContactTrigger>
                 <OptionalLink className="button button-ghost" href={instagramUrl}>
@@ -335,10 +375,6 @@ export default function Home() {
                 <dt>Ubicación</dt>
                 <dd>Tucumán, Argentina</dd>
               </div>
-              <div>
-                <dt>Hacemos</dt>
-                <dd>Sistemas a medida, apps y automatizaciones con IA</dd>
-              </div>
             </Reveal>
           </div>
         </section>
@@ -347,6 +383,12 @@ export default function Home() {
       <SiteFooter />
 
       <MobileCtaBar />
+
+      <script
+        type="application/ld+json"
+        // Contenido estático propio, no viene de entrada de usuario.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
     </>
   );
 }

@@ -15,7 +15,7 @@ import { instagramUrl, navItems } from "@/data/site-content";
 const MENU_ID = "menu-principal";
 const COMPACT_QUERY = "(max-width: 1023px)";
 
-// Solo los links a secciones de la home ("/#casos") se marcan por scroll; los
+// Solo los links a secciones de la home ("/#proyectos") se marcan por scroll; los
 // de páginas propias ("/herramientas") se marcan por la ruta.
 const sectionId = (href: string) => (href.startsWith("/#") ? href.slice(2) : null);
 
@@ -159,9 +159,6 @@ export function SiteHeader() {
                     aria-current={isActive ? (id !== null ? "location" : "page") : undefined}
                     onClick={() => setIsOpen(false)}
                   >
-                    <span className="label-num nav-num" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
                     <span className="nav-text">{item.label}</span>
                   </a>
                 </li>

@@ -23,26 +23,41 @@ responde 503 y no envía nada; el resto del sitio funciona igual.
 
 ## Estructura
 
-- `src/app/page.tsx` — home (hero, productos, amenity digital, capacidades, casos, contacto)
-- `src/app/layout.tsx` — metadata, Open Graph, JSON-LD y tipografía
-- `src/app/globals.css` — hoja de estilos única, ordenada por bloques
-- `src/app/opengraph-image.tsx` — imagen de compartido generada en build
-- `src/app/{robots,sitemap,manifest}.ts` — archivos de indexación
-- `src/app/api/contact/route.ts` — envío de mails con Resend (honeypot + rate limit)
-- `src/data/site-content.ts` — todos los textos, links y casos en un solo lugar
-- `src/components/` — header, modal de contacto, marquesina de logos, reveal, lottie
-- `public/assets` — marca, productos, clientes y la animación del hero
+- `src/app/page.tsx`: home (portada, clientes, proyectos, soluciones, cómo
+  trabajamos, productos, preguntas y contacto)
+- `src/app/casos/[slug]/page.tsx`: página de cada caso
+- `src/app/herramientas/`: herramientas gratuitas
+- `src/app/layout.tsx`: metadata, Open Graph, JSON-LD y tipografía
+- `src/app/globals.css`: hoja de estilos única, ordenada por bloques
+- `src/app/{robots,sitemap,manifest}.ts`: archivos de indexación
+- `src/app/api/contact/route.ts`: envío de mails con Resend (honeypot + rate limit)
+- `src/app/api/v/route.ts`: medición de visitas propia, sin cookies
+- `src/data/site-content.ts`: textos, links y lista de clientes
+- `src/data/casos.ts`: contenido de los tres casos con página propia
+- `public/assets/casos`: capturas de los sistemas
 
 ## Notas de implementación
 
-- **Hero**: el título y la animación comparten fila en todos los anchos. Lo único
-  que cambia por breakpoint es el reparto de columnas (`--hero-visual-bleed`
-  controla cuánto se derrama la animación fuera de su columna).
-- **Lottie**: `lottie-web` se importa de forma diferida y sólo cuando el hero
-  está por entrar en viewport; se pausa fuera de pantalla, con la pestaña oculta
-  o si el usuario pidió menos movimiento.
-- **Contenido**: para agregar un caso o cambiar un texto, editar
-  `src/data/site-content.ts`. Los logos van en `public/assets/clients`.
+- **Capturas**: salen del código de cada sistema corriendo en una copia local,
+  con una base vacía y datos inventados. Nunca de producción. Escritorio a
+  1920×1200 y celular a 780×1600, en webp. `Captura` muestra la de celular bajo
+  640px, porque la de escritorio achicada no se lee.
+- **Recorridos de la home** (`historia.tsx`): el texto avanza y la escena queda
+  fija. Cada bloque que cruza la línea de lectura cambia `paso`, y la escena se
+  dibuja según ese número. La condición de dos columnas está repetida en
+  `historia.tsx` y `globals.css`; cambiarla en los dos.
+- **Demostraciones** (`demo-reserva`, `demo-reparto`): recrean una función
+  verificada, no se conectan con nada y avisan que los datos son de ejemplo. Las
+  mueve el scroll y también se pueden tocar.
+- **Movimiento**: el resto son animaciones CSS atadas al scroll. Donde el
+  navegador no las soporta, o con movimiento reducido, todo queda en su lugar
+  final. `Agua` dibuja las ondas sobre las venecitas y se apaga sola.
+- **Color**: los fondos de las pantallas son venecitas de pileta. El dibujo es
+  `venecitas.svg` y el color lo pone `--plano`.
+- **Agregar un caso**: sumarlo a `casos.ts`, poner su `slug` en `caseStudies` y
+  agregar `og-<slug>.jpg` (1200×630). La página, el sitemap y los metadatos salen
+  solos; el recorrido de la home se arma a mano en `historia.tsx`.
+- **Qué se puede afirmar**: ver `docs/rediseno-landing.md`.
 
 ## Pendientes conocidos
 
